@@ -32,13 +32,3 @@ The Projects section starts with four placeholder cards. To fill a slot, edit a 
 | `scripts/prepare-dist.ps1` | Validates local HTML references and refreshes the deployment files |
 | `dist/` | Generated static files used for deployment |
 | `.openai/hosting.json` | Sites hosting configuration |
-
-## Prepare for deployment
-
-Edit the source files in the repository root, then run the following command from that directory.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-dist.ps1
-```
-
-The script validates local file references and copies the source files and assets into `dist/`. Publishing is a separate step in Sites.
