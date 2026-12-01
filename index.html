@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Prait Kirilo portfolio featuring an introduction, projects, skills, and experience.">
+    <title>Prait Kirilo — Portfolio</title>
+    <link rel="stylesheet" href="styles.css?v=39">
+    <link rel="stylesheet" href="theme.css?v=42">
+    <script src="theme.js?v=25"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#introduction" class="brand">Prait Kirilo<span>.</span></a>
+      <button type="button" class="nav-contact contact-trigger header-contact" aria-haspopup="dialog">Get in touch ↗</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#introduction">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <div class="header-tools">
+        <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section id="introduction" class="hero">
+        <div class="market-background" aria-hidden="true">
+          <svg viewBox="0 90 900 440" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <path id="hero-trend" pathLength="100" d="M22.0 452L107.1 414L192.2 427L277.3 346L362.4 362L447.5 300L532.5 315L617.6 232L702.7 252L787.8 174L872.9 131"/>
+              <filter id="hero-trend-glow" x="-20%" y="-30%" width="140%" height="160%">
+                <feGaussianBlur stdDeviation="4"/>
+              </filter>
+            </defs>
+            <g class="hero-candle-series">
+              <path d="M22.0 462.8V473.1 M34.7 450.1V475.3 M47.4 448.6V453.5 M60.1 447.8V462.0 M72.8 435.5V459.9 M85.5 437.0V441.6 M98.2 437.0V443.4 M110.9 432.6V442.7 M136.3 427.9V442.1 M174.4 424.4V450.6 M187.1 448.7V452.7 M199.8 433.6V456.1 M212.5 428.7V438.7 M225.2 402.6V432.8 M237.9 404.1V413.8 M250.6 393.3V415.9 M263.3 370.0V393.3 M276.0 359.9V377.4 M288.7 353.5V374.3 M301.4 372.0V380.3 M314.1 366.9V380.6 M326.8 366.3V376.5 M352.2 361.9V378.1 M377.6 371.9V376.4 M390.3 364.9V377.1 M403.0 335.0V369.3 M428.4 331.8V345.8 M441.1 318.5V336.4 M453.8 319.2V327.1 M466.5 318.1V327.1 M479.2 316.6V329.5 M491.9 324.7V336.9 M517.3 315.8V343.4 M530.0 317.7V339.8 M555.4 314.0V329.5 M568.1 295.0V326.0 M580.8 278.4V297.3 M593.5 258.6V282.9 M606.2 245.2V264.6 M618.9 241.4V257.8 M631.6 238.1V262.0 M644.3 251.1V264.7 M657.0 252.7V262.3 M669.7 249.4V257.5 M682.4 257.5V269.8 M695.1 259.6V279.1 M707.8 267.4V279.9 M720.5 238.8V273.9 M733.2 240.4V250.0 M745.9 215.5V247.0 M758.6 210.9V220.4 M771.3 193.1V217.3 M784.0 195.5V202.9 M796.7 182.2V207.1 M809.4 174.7V186.2 M834.8 163.2V176.1 M847.5 150.9V177.8 M860.2 137.5V150.9 M872.9 143.1V152.2"/>
+              <path stroke-width="5" d="M22.0 468.0v2.7 M34.7 453.5v17.2 M47.4 453.3v2.0 M60.1 453.3v2.9 M72.8 439.1v17.1 M85.5 439.1v2.5 M98.2 437.0v4.6 M110.9 437.0v3.3 M123.6 430.8v9.5 M136.3 430.8v5.9 M149.0 431.5v5.1 M161.7 429.0v2.5 M174.4 429.0v21.5 M187.1 450.6v2.0 M199.8 438.7v11.9 M212.5 432.8v5.9 M225.2 405.8v27.0 M237.9 405.8v3.9 M250.6 393.3v16.4 M263.3 371.8v21.5 M276.0 359.9v11.9 M288.7 359.9v12.1 M301.4 372.0v3.5 M314.1 370.4v5.1 M326.8 370.4v2.0 M339.5 370.7v5.1 M352.2 366.7v9.1 M364.9 366.7v5.2 M377.6 371.9v2.0 M390.3 364.9v8.2 M403.0 339.3v25.6 M415.7 339.3v2.0 M428.4 331.8v7.6 M441.1 323.3v8.5 M453.8 323.3v3.8 M466.5 320.1v7.0 M479.2 320.1v4.6 M491.9 324.7v9.0 M504.6 315.8v17.8 M517.3 315.8v22.4 M530.0 320.0v18.2 M542.7 320.0v9.5 M555.4 319.5v10.0 M568.1 295.0v24.6 M580.8 282.9v12.0 M593.5 260.9v22.0 M606.2 251.3v9.6 M618.9 241.4v9.9 M631.6 241.4v14.3 M644.3 255.7v4.6 M657.0 252.7v7.6 M669.7 252.7v4.8 M682.4 257.5v7.4 M695.1 264.9v12.0 M707.8 270.6v6.2 M720.5 243.4v27.2 M733.2 243.4v2.0 M745.9 220.4v23.6 M758.6 214.7v5.7 M771.3 199.3v15.4 M784.0 199.3v3.5 M796.7 186.2v16.7 M809.4 179.9v6.2 M822.1 168.6v11.4 M834.8 168.6v5.9 M847.5 150.9v23.5 M860.2 143.1v7.8 M872.9 143.1v5.1"/>
+            </g>
+            <use class="hero-trend-line" href="#hero-trend"/>
+            <use class="hero-trend-glow" href="#hero-trend" filter="url(#hero-trend-glow)"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Prait Kirilo</h1>
+          <p class="intro-copy">I study software development at Tartu Vocational College and build my skills in software development and AI automation. I’ve studied cybersecurity independently and continue to learn high leverage investing.</p>
+          <div class="intro-languages">
+            <h3>Languages</h3>
+            <ul>
+              <li>Estonian</li>
+              <li>English <span>B2</span></li>
+              <li>Russian <span>A1</span></li>
+            </ul>
+          </div>
+          <div class="hero-tags"><span>AI Automation</span><span>Cybersecurity</span><span>Investing</span>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="65" r="38"/><path d="M25 190v-22a75 75 0 0 1 150 0v22z"/></svg>
+            <button class="photo-button" id="choose-photo">＋ Add your photo</button>
+            <input type="file" id="photo-input" accept="image/*" hidden>
+          </div>
+        </div>
+      </section>
+      <section id="projects" class="section">
+        <div class="section-top">
+          <h2>Projects</h2>
+        </div>
+        <div class="project-deck">
+          <button type="button" class="project-card" aria-label="Project 1" aria-haspopup="dialog" data-github="" data-live="">
+            <span class="project-cover" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="project-card" aria-label="Project 2" aria-haspopup="dialog" data-github="" data-live="">
+            <span class="project-cover" data-cover="2" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="project-card" aria-label="Project 3" aria-haspopup="dialog" data-github="" data-live="">
+            <span class="project-cover" data-cover="3" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="project-card" aria-label="Project 4" aria-haspopup="dialog" data-github="" data-live="">
+            <span class="project-cover" data-cover="4" aria-hidden="true"></span>
+          </button>
+        </div>
+        <dialog id="project-preview" class="project-preview" aria-labelledby="project-title">
+          <div class="project-preview-art"></div>
+          <div class="project-preview-info">
+            <h3 id="project-title"></h3>
+            <div class="project-links">
+              <a data-project-link="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a data-project-link="live" target="_blank" rel="noopener noreferrer">Live project</a>
+            </div>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="dialog-close project-close" aria-label="Close project" autofocus>&times;</button>
+          </form>
+        </dialog>
+      </section>
+      <section id="skills" class="section skills-layout">
+        <div class="skills-ai-background" aria-hidden="true">
+          <div class="skills-ai-track">
+            <div class="skills-ai-group"><svg viewBox="0 0 120 120" focusable="false"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(0 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(60 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(120 60 60)"/></g></svg><span>OpenAI</span>
+            </div>
+            <div class="skills-ai-group"><svg viewBox="0 0 120 120" focusable="false"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(0 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(60 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(120 60 60)"/></g></svg><span>OpenAI</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2>Skills and technologies</h2>
+        </div>
+        <div class="skills-showcase">
+          <ul class="skills-logo-grid" aria-label="My technical skills">
+            <li class="skill-logo"><img src="assets/skills/figma.svg" alt="" width="48" height="48" loading="lazy"><span>Figma</span>
+            </li>
+            <li class="skill-logo">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path fill="#6c38cc" d="M25 2 10 14 8 28l9 17 15 1 9-15-5-14-5-6z"/>
+                <path fill="#a77bf3" d="M25 2 19 17 23 30 32 46l9-15-5-14-5-6z"/>
+                <path fill="#8350e2" d="m25 2-6 15 4 13-15-2 2-14z"/>
+                <path fill="#48218d" d="m8 28 15 2 9 16-15-1z"/>
+                <path fill="#c4a4ff" d="m25 2 6 9-8 19-4-13z"/>
+              </svg>
+              <span>Obsidian</span>
+            </li>
+            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="none" stroke="#e87d0d" stroke-linecap="round" stroke-width="4.5" d="m30 9 12 12M9 17h24M5 28l16-11"/><ellipse cx="31" cy="26" rx="15" ry="12" fill="#e87d0d"/><ellipse cx="31" cy="26" rx="10" ry="8" fill="#fff"/><ellipse cx="31" cy="26" rx="7" ry="5.5" fill="#265787"/></svg><span>Blender</span>
+            </li>
+            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#001e36"/><path fill="none" stroke="#31a8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 33V15h6a5.5 5.5 0 0 1 0 11h-6m23-5c-4-2-7-1-7 2 0 3 8 2 8 6 0 3-4 5-9 3"/></svg><span>Adobe Photoshop</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/ghidra.svg" alt="" width="48" height="48" loading="lazy"><span>Ghidra</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/html5.svg" alt="" width="48" height="48" loading="lazy"><span>HTML</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/css3.svg" alt="" width="48" height="48" loading="lazy"><span>CSS</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/javascript.svg" alt="" width="48" height="48" loading="lazy"><span>JavaScript</span>
+            </li>
+            <li class="skill-logo">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path fill="#3c873a" d="M24 2 43 13v22L24 46 5 35V13z"/>
+                <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M21 16v12a3.5 3.5 0 0 1-7 0m20-9c-1-3-9-4-9 1 0 4 9 2 9 7 0 5-8 5-10 1"/>
+              </svg>
+              <span>Node.js</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/typescript.svg" alt="" width="48" height="48" loading="lazy"><span>TypeScript</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/react.svg" alt="" width="48" height="48" loading="lazy"><span>React</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/bootstrap.svg" alt="" width="48" height="48" loading="lazy"><span>Bootstrap</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/python.svg" alt="" width="48" height="48" loading="lazy"><span>Python</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/bash.svg" alt="" width="48" height="48" loading="lazy"><span>Bash</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/php.svg" alt="" width="48" height="48" loading="lazy"><span>PHP</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/mysql.svg" alt="" width="48" height="48" loading="lazy"><span>MySQL</span>
+            </li>
+            <li class="skill-logo">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path fill="#336791" d="M11 6c4 0 7 2 9 4a14 14 0 0 1 8 0c3-3 6-4 10-4 6 0 8 5 7 12-1 8-5 13-10 14-1 7-5 13-11 13-5 0-8-3-8-7 0-2 2-3 4-2 2 2 4 0 4-3v-4c-2 2-5 3-8 3-7 0-12-6-13-14C2 11 5 6 11 6z"/>
+                <path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 12c-5-5-13-5-13 4 0 6 3 12 8 13 3 1 6 0 8-3m7-14c6-5 13-5 13 3 0 7-4 13-8 14m-15-9c2-3 7-4 10-2 4 2 4 6 3 10-1 7-3 14-8 14-3 0-5-2-5-4 4 2 8-1 8-7V20"/>
+                <circle cx="19" cy="21" r="1.3" fill="#fff"/>
+                <circle cx="31" cy="21" r="1.3" fill="#fff"/>
+              </svg>
+              <span>PostgreSQL</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/linux.svg" alt="" width="48" height="48" loading="lazy"><span>Linux</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/jira.svg" alt="" width="48" height="48" loading="lazy"><span>Jira</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/openproject.svg" alt="" width="48" height="48" loading="lazy"><span>OpenProject</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/trello.svg" alt="" width="48" height="48" loading="lazy"><span>Trello</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/lua.svg" alt="" width="48" height="48" loading="lazy"><span>Lua</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/roblox-studio.svg" alt="" width="48" height="48" loading="lazy"><span>Roblox Studio</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/git.svg" alt="" width="48" height="48" loading="lazy"><span>Git</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/github.svg" alt="" width="48" height="48" loading="lazy"><span>GitHub</span>
+            </li>
+          <li class="skill-logo"><img src="assets/skills/wordpress.svg" alt="" width="48" height="48" loading="lazy"><span>WordPress</span></li>
+          </ul>
+          <div class="skills-extra">
+            <h3>Practical skills</h3>
+            <div class="skills-extra-grid">
+              <div class="skills-extra-group">
+                <h4><span aria-hidden="true">⌘</span> Development</h4>
+                <ul>
+                  <li>Building 2D games with Phaser</li>
+                  <li>Building Roblox games with Roblox Studio</li>
+                </ul>
+              </div>
+              <div class="skills-extra-group">
+                <h4><span aria-hidden="true">◇</span> Cybersecurity</h4>
+                <ul>
+                  <li>Web security</li>
+                  <li>Reverse engineering</li>
+                  <li>Individual and team CTF competitions</li>
+                </ul>
+              </div>
+              <div class="skills-extra-group">
+                <h4><span aria-hidden="true">↗</span> Collaboration</h4>
+                <ul>
+                  <li>Scrum and Agile</li>
+                  <li>Task allocation</li>
+                  <li>Working in an international team</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="section">
+        <h2>Experience and education</h2>
+        <div class="experience-columns">
+          <article class="internship-card">
+            <div class="internship-top"><h3>Web development intern</h3><span class="internship-status">Current</span>
+            </div>
+            <p class="internship-company">Prominion OÜ</p>
+            <p class="internship-meta"><time datetime="2026-04-27">27 April 2026</time> – present
+            </p>
+            <ul>
+              <li>I built and configured a WordPress website from scratch.</li>
+              <li>I customized the website’s features and design, editing the code where needed.</li>
+              <li>I managed and maintained both the existing and new versions of the company website.</li>
+              <li>I set up a demo site for testing and presentations.</li>
+              <li>I integrated and configured a chatbot using code from its documentation.</li>
+              <li>I built and configured web forms so users could quickly submit messages and inquiries.</li>
+              <li>I tested the website, identified bugs, and fixed issues.</li>
+              <li>I updated and reorganized the content to make the website easier to navigate.</li>
+            </ul>
+          </article>
+          <div class="timeline">
+            <article class="timeline-item"><time>2024–2028</time>
+              <div>
+                <h3>Software Development · Tartu Vocational College</h3>
+                <p>Vocational secondary education with hands-on web development projects, teamwork, and application development.</p>
+              </div>
+            </article>
+            <article class="timeline-item"><time>2025</time>
+              <div>
+                <h3>International project in Lithuania</h3>
+                <p>In a two-week Scrum project, we built a multi-page website, tracked tasks in Jira, and held daily stand-ups in English.</p>
+              </div>
+            </article>
+            <article class="timeline-item"><time>2025</time>
+              <div>
+                <h3>Online test and exam platform</h3>
+                <p>My project partner and I used Agile practices and built authentication, role-based access, a multilingual interface, and AI-powered question generation from PDFs.</p>
+              </div>
+            </article>
+            <article class="timeline-item"><time>2024–2026</time>
+              <div>
+                <h3>Cybersecurity studies and competitions</h3>
+                <p>Independent study and participation in Estonian and international CTF competitions, covering web security, reverse engineering, and exploit writing in Python.</p>
+              </div>
+            </article>
+            <article class="timeline-item"><time>2015–2024</time>
+              <div>
+                <h3>Basic education · Saue School</h3>
+                <p>Completed basic education.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="other-skills" class="section" aria-labelledby="markets-heading">
+        <div class="market-panel">
+          <div class="market-candle-background" aria-hidden="true">
+            <svg class="market-candles" viewBox="0 -9.5 1410 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <g class="market-candles-up" transform="translate(0 -46.4) scale(1 1.45)">
+                <path d="M35 90.6V98.7 M50 78.2V82.2 M50 84.1V85.0 M80 89.9V93.3 M80 94.6V98.5 M95 81.6V86.9 M140 94.6V95.5 M155 95.5V100.7 M170 39.5V52.0 M170 69.4V71.8 M230 59.5V61.6 M245 51.2V56.3 M275 55.1V56.3 M320 57.9V59.0 M320 60.2V64.5 M335 51.6V56.0 M335 59.0V72.6 M395 123.4V127.1 M440 130.4V139.6 M515 106.0V109.2 M515 138.8V141.3 M545 97.7V103.2 M575 93.5V104.5 M575 105.8V108.4 M590 97.1V97.8 M605 86.0V91.0 M605 97.8V99.9 M650 103.3V108.5 M665 97.6V111.4 M770 146.8V149.9 M785 145.4V149.7 M800 136.4V140.5 M800 143.5V148.7 M830 99.6V102.0 M830 149.0V151.5 M845 77.4V79.3 M890 67.5V69.8 M935 82.5V84.4 M980 80.6V81.2 M980 91.1V92.2 M1040 122.6V124.5 M1040 128.7V130.7 M1085 122.6V124.4 M1100 124.4V129.6 M1130 128.3V132.7 M1145 97.0V97.9 M1145 132.7V137.3 M1220 91.5V94.1 M1250 88.1V91.3 M1250 95.9V97.4 M1295 117.4V120.3 M1295 121.5V124.3 M1325 116.4V121.8 M1325 127.1V129.9 M1370 117.1V121.1 M1370 129.8V130.9 M1385 121.1V125.5 M1400 115.1V118.7"/>
+                <path stroke-width="8" d="M35 84.1V90.6 M50 82.2V84.1 M80 93.3V94.6 M95 86.9V93.3 M140 95.5V100.1 M155 69.4V95.5 M170 52.0V69.4 M230 61.6V66.9 M245 56.3V61.6 M260 55.1V56.3 M275 52.8V55.1 M320 59.0V60.2 M335 56.0V59.0 M395 118.9V123.4 M440 119.3V130.4 M515 109.2V138.8 M530 108.0V109.2 M545 103.2V108.0 M575 104.5V105.8 M590 97.8V104.5 M605 91.0V97.8 M650 97.6V103.3 M665 96.2V97.6 M710 133.2V144.9 M770 145.4V146.8 M785 143.5V145.4 M800 140.5V143.5 M830 102.0V149.0 M845 79.3V102.0 M875 75.9V80.6 M890 69.8V75.9 M935 80.8V82.5 M980 81.2V91.1 M1040 124.5V128.7 M1085 124.4V129.6 M1100 121.2V124.4 M1130 132.7V134.0 M1145 97.9V132.7 M1190 99.1V100.4 M1220 94.1V100.4 M1250 91.3V95.9 M1295 120.3V121.5 M1325 121.8V127.1 M1370 121.1V129.8 M1385 119.9V121.1 M1400 118.7V119.9"/>
+              </g>
+              <g class="market-candles-down" transform="translate(0 -46.4) scale(1 1.45)">
+                <path d="M5 81.7V86.7 M5 87.9V93.2 M65 77.9V82.2 M110 84.5V86.9 M110 93.7V95.4 M200 54.8V56.1 M200 58.6V63.0 M215 54.7V58.6 M290 48.5V52.8 M290 55.9V57.4 M350 99.6V102.2 M365 91.8V99.6 M365 120.4V123.0 M380 123.4V126.9 M410 114.8V118.9 M410 124.9V129.5 M425 130.4V139.7 M455 121.1V123.4 M470 118.0V121.1 M470 132.6V133.7 M485 123.6V132.6 M485 135.5V137.3 M500 133.7V135.5 M500 138.8V139.9 M560 105.8V110.0 M620 88.4V91.0 M620 100.8V105.6 M635 103.3V104.0 M680 90.8V96.2 M680 129.3V133.1 M695 128.0V129.3 M695 144.9V145.6 M725 131.3V133.2 M755 141.9V143.7 M755 146.8V151.1 M815 139.9V140.5 M905 68.2V69.8 M905 73.1V80.5 M920 71.7V73.1 M920 82.5V85.8 M950 77.3V80.8 M950 85.0V87.6 M965 91.1V101.9 M995 76.3V81.2 M995 83.6V87.0 M1010 80.7V83.6 M1025 123.2V125.4 M1055 122.1V124.5 M1055 128.3V130.3 M1070 125.4V128.3 M1070 129.6V133.6 M1115 134.0V135.8 M1160 96.2V97.9 M1160 99.1V101.7 M1175 100.4V105.5 M1205 95.8V99.1 M1205 100.4V101.9 M1265 119.2V120.4 M1280 121.5V124.5 M1340 123.0V134.7 M1355 119.5V123.0"/>
+                <path stroke-width="8" d="M5 86.7V87.9 M20 87.9V90.6 M65 82.2V94.6 M110 86.9V93.7 M125 93.7V100.1 M185 52.0V56.1 M200 56.1V58.6 M215 58.6V66.9 M290 52.8V55.9 M305 55.9V60.2 M350 56.0V99.6 M365 99.6V120.4 M380 120.4V123.4 M410 118.9V124.9 M425 124.9V130.4 M455 119.3V121.1 M470 121.1V132.6 M485 132.6V135.5 M500 135.5V138.8 M560 103.2V105.8 M620 91.0V100.8 M635 100.8V103.3 M680 96.2V129.3 M695 129.3V144.9 M725 133.2V136.1 M740 136.1V143.7 M755 143.7V146.8 M815 140.5V149.0 M860 79.3V80.6 M905 69.8V73.1 M920 73.1V82.5 M950 80.8V85.0 M965 85.0V91.1 M995 81.2V83.6 M1010 83.6V125.4 M1025 125.4V128.7 M1055 124.5V128.3 M1070 128.3V129.6 M1115 121.2V134.0 M1160 97.9V99.1 M1175 99.1V100.4 M1205 99.1V100.4 M1235 94.1V95.9 M1265 91.3V119.2 M1280 119.2V121.5 M1310 120.3V127.1 M1340 121.8V123.0 M1355 123.0V129.8"/>
+              </g>
+            </svg>
+          </div>
+          <h2 id="markets-heading">Investing Experience</h2>
+          <div class="market-profiles">
+            <article class="market-profile">
+              <h3>Proprietary Markets Specialist</h3>
+              <ul class="market-focus" role="list" aria-label="Areas of focus">
+                <li>Futures Markets</li>
+                <li>Capital Allocation</li>
+                <li>Risk Management</li>
+              </ul>
+              <p>I trade leveraged futures through partnerships with specialized funding firms that provide access to allocated capital for trading in global markets. My focus is on strategic execution, disciplined risk management, and identifying high-probability opportunities in futures markets.</p>
+              <p>Operating within structured capital allocation frameworks, I apply analytical decision-making, market research, and precise execution strategies to pursue consistent, risk-adjusted performance.</p>
+            </article>
+            <article class="market-profile">
+              <h3>Independent Futures Market Operator</h3>
+              <ul class="market-focus" role="list" aria-label="Areas of focus">
+                <li>Personal Capital</li>
+                <li>Live Market Execution</li>
+                <li>Strategic Risk Management</li>
+              </ul>
+              <p>Alongside my proprietary trading, I trade leveraged futures in live markets using my own capital. I have 1.5+ years of independent futures trading experience.</p>
+              <p>My approach combines technical market analysis, position management, and capital preservation. I follow a strict trading strategy with clear rules for entries, exits, and risk.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <footer id="contact" class="contact">
+        <div class="footer-bottom">
+          <div class="footer-identity"><span>© <span id="year"></span> Prait Kirilo</span>
+          </div>
+          <div id="contact-details" class="contact-links"><span class="footer-contact-text">+372 5688 7456</span>
+            <div class="footer-email-row">
+              <a class="footer-linkedin" href="https://www.linkedin.com/in/prait-kirilo-768bb8351/" target="_blank" rel="noopener noreferrer" aria-label="Prait Kirilo’s LinkedIn profile (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg></a>
+              <span class="footer-contact-text">prait.kirilo@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-description">
+      <div class="dialog-content">
+        <div class="dialog-top">
+          <button type="button" class="dialog-close" aria-label="Close contact form">×</button>
+        </div>
+        <h2 id="contact-dialog-title">Let’s get in touch.</h2>
+        <p id="contact-dialog-description">Have a proposal, question, or idea?</p>
+        <form id="contact-form" action="https://formsubmit.co/ajax/prait.kirilo@gmail.com" method="POST">
+          <label for="sender-email">Your email address</label>
+          <input id="sender-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+          <label for="message-subject">Subject</label>
+          <input id="message-subject" type="text" name="_subject" placeholder="What would you like to discuss?" maxlength="200" required>
+          <label for="message-body">Message</label>
+          <textarea id="message-body" name="message" rows="5" placeholder="Write your message here…" maxlength="10000" required></textarea>
+          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_template" value="table">
+          <p class="form-privacy">FormSubmit forwards your message to prait.kirilo@gmail.com.</p>
+          <button type="submit" class="button form-submit">Send message <span aria-hidden="true">↗</span></button>
+          <p id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="dialog-alternatives">
+          <h3>Or contact me directly</h3>
+          <a href="mailto:prait.kirilo@gmail.com"><span>Email</span>prait.kirilo@gmail.com ↗</a>
+          <a href="tel:+37256887456"><span>Phone</span>+372 5688 7456 ↗</a>
+          <a href="https://www.linkedin.com/in/prait-kirilo-768bb8351/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>Prait Kirilo ↗</a>
+        </div>
+      </div>
+    </dialog>
+    <script src="contact.js?v=25" defer></script>
+    <script src="main.js?v=42" defer></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
