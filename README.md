@@ -6,11 +6,13 @@ A single-page portfolio showcasing Prait Kirilo’s projects, technical skills, 
 
 - Four overlapping project cards that expand into a larger preview with links to GitHub and the live project.
 - Responsive navigation and a light or dark theme that remembers the visitor’s preference.
-- A contact form that opens a Gmail draft.
+- A dedicated Contact page with a Gmail draft form and a Free Time page.
 
 ## Run locally
 
 Open `index.html` in a browser to preview the site. The contact form opens a prefilled Gmail draft in a new tab. Visitors sign in to Gmail if prompted, then send the draft from their own account.
+
+The animation plays when the homepage opens at the top and respects the visitor’s reduced-motion preference.
 
 ## Add a project
 
@@ -28,10 +30,10 @@ Set `data-live` on the Fight The Beast card to the public `https://www.roblox.co
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Page content, project cards, and dialog markup |
+| `index.html`, `contact.html`, and `free-time.html` | Portfolio pages and project dialog markup |
 | `styles.css` and `theme.css` | Layout, typography, color themes, and component styles |
 | `main.js` | Navigation, project previews, skills orbit, and footer year |
-| `theme.js` and `contact.js` | Theme preferences and contact form behavior |
+| `theme.js` | Theme preferences |
 | `assets/` | Local images and technology logos |
 | `scripts/prepare-dist.ps1` | Validates local HTML references and refreshes the deployment files |
 | `dist/` | Generated static files used for deployment |

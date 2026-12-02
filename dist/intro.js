@@ -1,0 +1,346 @@
+(() => {
+  const intro = document.querySelector('.site-intro');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const section = window.location.hash;
+  if (!intro || reducedMotion.matches || (section && section !== '#introduction')) return;
+
+  const canvas = intro.querySelector('canvas');
+  const skip = intro.querySelector('button');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const climbEnd = 2480;
+  const dropStart = 2540;
+  const dropEnd = dropStart + 50;
+  const bodyDropStart = dropStart + 14;
+  const wickDropEnd = dropEnd - 8;
+  const cutStart = dropEnd - 14;
+  const cutEnd = cutStart + 70;
+  const splitStart = dropEnd + 60;
+  const duration = splitStart + 1280;
+  const green = '#27bf9d';
+  const red = '#f24e62';
+  const priceBase = 184;
+  const priceStep = 0.125;
+  const openingCursor = 39.45;
+  const prices = [
+    -9, -5, -7, -1, 2, -2, 1, 5, 2, 0, 3, 6, 4, 9, 8, 2,
+    7, 11, 8, 5, 9, 12, 8, 6, 10, 15, 11, 9, 14, 17, 15, 10,
+    8, 12, 11, 19, 23, 18, 20, 27, 36, 34, 30, 44, 51, 47, 48, 41,
+    45, 54, 66, 62, 64, 60, 58, 68, 79, 74, 75, 85, 82, 78, 88, 98,
+  ];
+  const concealed = [...document.querySelectorAll('.site-header, main')]
+    .filter((element) => !element.inert);
+  let width;
+  let height;
+  let spacing;
+  let midline;
+  let priceScale;
+  let backdrop;
+  let dropColor;
+  let frame;
+  let deadline;
+  let finished = false;
+
+  function progress(elapsed, start, end) {
+    return Math.max(0, Math.min(1, (elapsed - start) / (end - start)));
+  }
+
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    const density = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6000000 / (width * height)));
+    canvas.width = Math.max(1, Math.round(width * density));
+    canvas.height = Math.max(1, Math.round(height * density));
+    context.setTransform(density, 0, 0, density, 0, 0);
+
+    spacing = Math.max(14, Math.min(width / 22, height * 0.075, 67));
+    midline = width / 2;
+    priceScale = height * 0.0125;
+
+    backdrop = context.createRadialGradient(midline, height * 0.43, 0,
+      midline, height * 0.43, Math.hypot(width, height) * 0.59);
+    backdrop.addColorStop(0, '#152739');
+    backdrop.addColorStop(0.48, '#0d1928');
+    backdrop.addColorStop(1, '#050911');
+
+    dropColor = context.createLinearGradient(0, 0, 0, height);
+    dropColor.addColorStop(0, '#ff7079');
+    dropColor.addColorStop(0.45, '#ef3b53');
+    dropColor.addColorStop(1, '#c91e44');
+  }
+
+  function drawCandle(x, open, close, high, low, bodyWidth, color) {
+    context.fillStyle = color;
+    const wickWidth = Math.max(1, bodyWidth * 0.08);
+    context.fillRect(x - wickWidth / 2, high, wickWidth, low - high);
+    context.fillRect(x - bodyWidth / 2, Math.min(open, close),
+      bodyWidth, Math.max(2, Math.abs(close - open)));
+  }
+
+  function priceAt(cursor) {
+    const index = Math.floor(cursor);
+    const open = prices[index - 1] ?? 4;
+    const close = prices[index] ?? open;
+    return open + (close - open) * (cursor - index);
+  }
+
+  function cameraAt(elapsed) {
+    // Sample the earlier camera path even on the first frame.
+    const climb = Math.min(1, elapsed / climbEnd);
+    const cursor = openingCursor + (prices.length - openingCursor) * climb;
+    const followX = midline + width * 0.09 * (1 - climb);
+    const followPrice = priceAt(cursor - 2) * 0.6 + priceAt(cursor - 5) * 0.4;
+    return {
+      cursor,
+      x: followX - cursor * spacing,
+      y: height * (0.63 - climb * 0.21) + followPrice * priceScale,
+    };
+  }
+
+  function drawGrid(cameraX, priceY, yToPrice) {
+    context.fillStyle = backdrop;
+    context.fillRect(0, 0, width, height);
+    const axisWidth = width < 500 ? 53 : 73;
+    const axisX = width - axisWidth;
+    const priceInterval = 10;
+
+    context.strokeStyle = '#24384c';
+    context.lineWidth = 1;
+    context.beginPath();
+    const gridSize = spacing * 4;
+    for (let x = cameraX % gridSize; x < axisX; x += gridSize) {
+      if (x < 0) continue;
+      context.moveTo(x, 0);
+      context.lineTo(x, height);
+    }
+    context.moveTo(axisX, 0);
+    context.lineTo(axisX, height);
+
+    context.fillStyle = '#8297ae';
+    context.font = (width < 500 ? 10 : 12) + 'px ui-monospace, monospace';
+    context.textBaseline = 'middle';
+    const topPrice = Math.floor(yToPrice(0) / priceInterval) * priceInterval;
+    for (let price = topPrice; price >= yToPrice(height); price -= priceInterval) {
+      const y = priceY(price);
+      context.moveTo(0, y);
+      context.lineTo(axisX, y);
+      if (y > 12 && y < height - 12) context.fillText((priceBase + price * priceStep).toFixed(2), axisX + 7, y);
+    }
+    context.stroke();
+    return axisX;
+  }
+
+  function drawQuote(axisX, y, price, color) {
+    if (y < 12 || y > height - 12) return;
+
+    context.save();
+    context.strokeStyle = color;
+    context.globalAlpha = 0.52;
+    context.setLineDash([2, 4]);
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(axisX, y);
+    context.stroke();
+    context.restore();
+
+    context.fillStyle = color;
+    context.fillRect(axisX, y - 10, width - axisX, 20);
+    context.fillStyle = '#0a1120';
+    context.fillText((priceBase + price * priceStep).toFixed(2), axisX + 7, y);
+  }
+
+  function drawCandles({ cursor, x: cameraX, y: cameraY }, bodyWidth, opacity) {
+    const firstVisible = Math.max(0, Math.floor(-cameraX / spacing) - 1);
+    const lastVisible = Math.min(prices.length - 1, Math.floor(cursor));
+    const priceY = (price) => cameraY - price * priceScale;
+    let activeColor = green;
+
+    for (let index = firstVisible; index <= lastVisible; index += 1) {
+      const x = cameraX + index * spacing;
+      const open = prices[index - 1] ?? 4;
+      const build = Math.min(1, cursor - index);
+      if (build <= 0) break;
+
+      const close = open + (prices[index] - open) * build;
+      const high = Math.max(open, close) + (0.8 + (index * 7) % 11 * 0.34) * build;
+      const low = Math.min(open, close) - (0.6 + (index * 3 + 5) % 11 * 0.38) * build;
+      activeColor = close >= open ? green : red;
+      context.globalAlpha = opacity * Math.min(1, build * 5);
+      drawCandle(x, priceY(open), priceY(close), priceY(high), priceY(low),
+        bodyWidth, activeColor);
+    }
+    context.globalAlpha = 1;
+    return activeColor;
+  }
+
+  function dropClose(open, elapsed) {
+    return open + (height * 1.17 - open) * progress(elapsed, bodyDropStart, dropEnd) ** 1.75;
+  }
+
+  function drawDropBlur(open, close, bodyWidth, elapsed) {
+    const travel = close - dropClose(open, elapsed - 36);
+    if (travel < 1) return;
+
+    const trail = Math.min(height * 0.23, travel * 1.5);
+    const top = close - trail;
+    const bottom = close + trail * 0.16;
+    const glow = context.createLinearGradient(0, top, 0, bottom);
+    glow.addColorStop(0, 'rgba(242, 40, 77, 0)');
+    glow.addColorStop(0.55, 'rgba(242, 40, 77, 0.22)');
+    glow.addColorStop(0.82, 'rgba(255, 88, 104, 0.46)');
+    glow.addColorStop(1, 'rgba(242, 40, 77, 0)');
+
+    const topWidth = bodyWidth * 0.35;
+    const flareWidth = bodyWidth * 0.85;
+    const flareY = close - trail * 0.15;
+    context.fillStyle = glow;
+    context.beginPath();
+    context.moveTo(midline - topWidth, top);
+    context.lineTo(midline + topWidth, top);
+    context.lineTo(midline + flareWidth, flareY);
+    context.lineTo(midline, bottom);
+    context.lineTo(midline - flareWidth, flareY);
+    context.closePath();
+    context.fill();
+  }
+
+  function drawChart(elapsed) {
+    const plunge = progress(elapsed, dropStart, dropEnd);
+    const camera = cameraAt(elapsed);
+    const priceY = (price) => camera.y - price * priceScale;
+    const yToPrice = (y) => (camera.y - y) / priceScale;
+    const axisX = drawGrid(camera.x, priceY, yToPrice);
+    const bodyWidth = spacing * 0.73;
+
+    if (elapsed < climbEnd) {
+      drawCandles(cameraAt(elapsed - 38), bodyWidth, 0.08);
+      drawCandles(cameraAt(elapsed - 24), bodyWidth, 0.13);
+      drawCandles(cameraAt(elapsed - 12), bodyWidth, 0.18);
+    }
+    const activeColor = drawCandles(camera, bodyWidth, 1 - plunge * 0.4);
+
+    const price = priceAt(camera.cursor);
+    if (plunge === 0) {
+      drawQuote(axisX, priceY(price), price, activeColor);
+      return;
+    }
+
+    const open = priceY(price);
+    const close = dropClose(open, elapsed);
+    const wickProgress = progress(elapsed, dropStart, wickDropEnd);
+    const high = open - 3 * priceScale * Math.min(1, wickProgress * 5);
+    const low = open + (height * 1.23 - open) * wickProgress ** 1.35;
+    drawQuote(axisX, close, yToPrice(close), red);
+    if (elapsed < dropEnd) drawDropBlur(open, close, bodyWidth, elapsed);
+    context.save();
+    context.shadowColor = '#e4264a';
+    context.shadowBlur = Math.min(28, bodyWidth * 0.7);
+    drawCandle(midline, open, close, high, low, bodyWidth, dropColor);
+    context.restore();
+  }
+
+  function drawCutEdge(top, opacity) {
+    context.save();
+    context.globalAlpha = opacity;
+    context.strokeStyle = '#ffa3a9';
+    context.shadowColor = '#ff344d';
+    context.shadowBlur = 12;
+    context.lineWidth = 1.5;
+    context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(midline, height);
+    context.lineTo(midline, top);
+    context.stroke();
+    context.restore();
+  }
+
+  function drawPanel(side, split) {
+    const swing = Math.sin(split * Math.PI / 2);
+    const fall = split ** 2;
+    const across = width * (0.10 * swing + 0.67 * fall);
+    const down = height * (0.015 * swing + 0.86 * fall);
+    const pivotY = height * 0.90;
+    const angle = side * Math.min(0.31, width / (2 * height)) * swing;
+    context.save();
+    context.translate(midline + side * across, pivotY + down);
+    context.rotate(angle);
+    context.translate(-midline, -pivotY);
+    context.beginPath();
+    context.rect(side === -1 ? 0 : midline, 0, midline, height);
+    context.clip();
+    drawChart(dropEnd);
+    if (split < 0.3) drawCutEdge(0, (1 - split / 0.3) ** 2);
+    context.restore();
+  }
+
+  function render(elapsed) {
+    if (elapsed < splitStart) {
+      drawChart(elapsed);
+      if (elapsed > cutStart) {
+        const remaining = 1 - progress(elapsed, cutStart, cutEnd);
+        drawCutEdge(height * remaining ** 2, 1);
+      }
+      return;
+    }
+
+    const split = progress(elapsed, splitStart, duration);
+    context.clearRect(0, 0, width, height);
+    drawPanel(-1, split);
+    drawPanel(1, split);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    const focusTarget = document.activeElement === skip
+      ? document.querySelector('.site-header .brand')
+      : null;
+    window.cancelAnimationFrame(frame);
+    window.clearTimeout(deadline);
+    window.removeEventListener('keydown', onKeydown);
+    window.removeEventListener('resize', resize);
+    reducedMotion.removeEventListener?.('change', onMotionChange);
+    intro.hidden = true;
+    document.documentElement.classList.remove('site-intro-active');
+    concealed.forEach((element) => { element.inert = false; });
+    canvas.width = 0;
+    canvas.height = 0;
+    focusTarget?.focus({ preventScroll: true });
+  }
+
+  function onKeydown(event) {
+    if (event.key === 'Escape') finish();
+  }
+
+  function onMotionChange(event) {
+    if (event.matches) finish();
+  }
+
+  function animate(now) {
+    const elapsed = now - started;
+    if (elapsed >= duration) {
+      finish();
+      return;
+    }
+    render(elapsed);
+    frame = window.requestAnimationFrame(animate);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  concealed.forEach((element) => { element.inert = true; });
+  document.documentElement.classList.add('site-intro-active');
+  intro.hidden = false;
+
+  skip.addEventListener('click', finish, { once: true });
+  window.addEventListener('keydown', onKeydown);
+  window.addEventListener('resize', resize);
+  reducedMotion.addEventListener?.('change', onMotionChange);
+  resize();
+  render(0);
+
+  const started = performance.now();
+  frame = window.requestAnimationFrame(animate);
+  deadline = window.setTimeout(finish, duration + 100);
+})();

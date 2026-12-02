@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Contact Prait Kirilo by email, phone, or LinkedIn.">
+    <title>Contact · Prait Kirilo</title>
+    <link rel="stylesheet" href="styles.css?v=44">
+    <link rel="stylesheet" href="theme.css?v=63">
+    <script src="theme.js?v=25"></script>
+  </head>
+  <body>
+    <div class="site-header">
+      <header>
+        <a href="index.html#introduction" class="brand">Prait Kirilo<span>.</span></a>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="index.html#introduction">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="free-time.html">Free Time</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button>
+        </div>
+      </header>
+    </div>
+    <main>
+      <section class="section secondary-page" aria-labelledby="contact-heading">
+        <h1 id="contact-heading">Contact</h1>
+        <div class="contact-page-layout">
+          <form id="contact-form" class="secondary-card" action="https://mail.google.com/mail/" method="get" target="_blank" rel="noopener noreferrer" aria-describedby="contact-gmail-help">
+            <input type="hidden" name="view" value="cm">
+            <input type="hidden" name="fs" value="1">
+            <input type="hidden" name="to" value="prait.kirilo@gmail.com">
+            <label for="message-subject">Subject</label>
+            <input id="message-subject" type="text" name="su" placeholder="What would you like to discuss?" maxlength="200" required>
+            <label for="message-body">Message</label>
+            <textarea id="message-body" name="body" rows="5" placeholder="Write your message here…" maxlength="10000" required></textarea>
+            <p id="contact-gmail-help" class="form-privacy">Gmail opens in a new tab. Sign in if prompted, then click Send to email Prait from your Gmail account.</p>
+            <button type="submit" class="button form-submit">Continue to Gmail</button>
+          </form>
+          <aside class="secondary-card contact-methods" aria-labelledby="direct-contact">
+            <h2 id="direct-contact">Direct contact</h2>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prait.kirilo%40gmail.com" target="_blank" rel="noopener noreferrer"><span>Gmail</span>prait.kirilo@gmail.com</a>
+            <a href="tel:+37256887456"><span>Phone</span>+372 5688 7456</a>
+            <a href="https://www.linkedin.com/in/prait-kirilo-768bb8351/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>Prait Kirilo</a>
+          </aside>
+        </div>
+      </section>
+      <footer id="contact" class="contact">
+        <div class="footer-bottom">
+          <div class="footer-identity"><span>© <span id="year"></span> Prait Kirilo</span>
+          </div>
+          <div id="contact-details" class="contact-links"><span class="footer-contact-text">+372 5688 7456</span>
+            <div class="footer-email-row">
+              <a class="footer-linkedin" href="https://www.linkedin.com/in/prait-kirilo-768bb8351/" target="_blank" rel="noopener noreferrer" aria-label="Prait Kirilo’s LinkedIn profile (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg></a>
+              <span class="footer-contact-text">prait.kirilo@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script src="main.js?v=53" defer></script>
+  </body>
+</html>
