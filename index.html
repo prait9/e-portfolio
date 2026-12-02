@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Prait Kirilo portfolio featuring an introduction, projects, skills, and experience.">
     <title>Prait Kirilo — Portfolio</title>
-    <link rel="stylesheet" href="styles.css?v=39">
-    <link rel="stylesheet" href="theme.css?v=42">
+    <link rel="stylesheet" href="styles.css?v=40">
+    <link rel="stylesheet" href="theme.css?v=54">
     <script src="theme.js?v=25"></script>
   </head>
   <body>
@@ -44,7 +44,7 @@
         </div>
         <div>
           <h1>Prait Kirilo</h1>
-          <p class="intro-copy">I study software development at Tartu Vocational College and build my skills in software development and AI automation. I’ve studied cybersecurity independently and continue to learn high leverage investing.</p>
+          <p class="intro-copy">I study software development at Tartu Vocational College and build my skills in software development and AI automation. I’ve studied cybersecurity independently and continue to learn in high leverage investing.</p>
           <div class="intro-languages">
             <h3>Languages</h3>
             <ul>
@@ -53,13 +53,9 @@
               <li>Russian <span>A1</span></li>
             </ul>
           </div>
-          <div class="hero-tags"><span>AI Automation</span><span>Cybersecurity</span><span>Investing</span>
-          </div>
         </div>
         <div class="portrait-wrap">
           <div class="portrait"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="65" r="38"/><path d="M25 190v-22a75 75 0 0 1 150 0v22z"/></svg>
-            <button class="photo-button" id="choose-photo">＋ Add your photo</button>
-            <input type="file" id="photo-input" accept="image/*" hidden>
           </div>
         </div>
       </section>
@@ -68,8 +64,8 @@
           <h2>Projects</h2>
         </div>
         <div class="project-deck">
-          <button type="button" class="project-card" aria-label="Project 1" aria-haspopup="dialog" data-github="" data-live="">
-            <span class="project-cover" aria-hidden="true"></span>
+          <button type="button" class="project-card" aria-label="Fight The Beast" aria-haspopup="dialog" data-description="A Roblox game we built using AI automation, GitHub, Obsidian, Blender, and Figma." data-roblox-project data-github="" data-live="">
+            <span class="project-cover" data-roblox-cover aria-hidden="true"><span class="project-cover-title">Fight The Beast</span></span>
           </button>
           <button type="button" class="project-card" aria-label="Project 2" aria-haspopup="dialog" data-github="" data-live="">
             <span class="project-cover" data-cover="2" aria-hidden="true"></span>
@@ -85,6 +81,7 @@
           <div class="project-preview-art"></div>
           <div class="project-preview-info">
             <h3 id="project-title"></h3>
+            <p id="project-description" class="project-description" hidden></p>
             <div class="project-links">
               <a data-project-link="github" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a data-project-link="live" target="_blank" rel="noopener noreferrer">Live project</a>
@@ -104,34 +101,20 @@
             </div>
           </div>
         </div>
-        <div>
-          <h2>Skills and technologies</h2>
-        </div>
+        <h2>Skills and technologies</h2>
         <div class="skills-showcase">
-          <ul class="skills-logo-grid" aria-label="My technical skills">
-            <li class="skill-logo"><img src="assets/skills/figma.svg" alt="" width="48" height="48" loading="lazy"><span>Figma</span>
-            </li>
-            <li class="skill-logo">
-              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path fill="#6c38cc" d="M25 2 10 14 8 28l9 17 15 1 9-15-5-14-5-6z"/>
-                <path fill="#a77bf3" d="M25 2 19 17 23 30 32 46l9-15-5-14-5-6z"/>
-                <path fill="#8350e2" d="m25 2-6 15 4 13-15-2 2-14z"/>
-                <path fill="#48218d" d="m8 28 15 2 9 16-15-1z"/>
-                <path fill="#c4a4ff" d="m25 2 6 9-8 19-4-13z"/>
-              </svg>
-              <span>Obsidian</span>
-            </li>
-            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="none" stroke="#e87d0d" stroke-linecap="round" stroke-width="4.5" d="m30 9 12 12M9 17h24M5 28l16-11"/><ellipse cx="31" cy="26" rx="15" ry="12" fill="#e87d0d"/><ellipse cx="31" cy="26" rx="10" ry="8" fill="#fff"/><ellipse cx="31" cy="26" rx="7" ry="5.5" fill="#265787"/></svg><span>Blender</span>
-            </li>
-            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#001e36"/><path fill="none" stroke="#31a8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 33V15h6a5.5 5.5 0 0 1 0 11h-6m23-5c-4-2-7-1-7 2 0 3 8 2 8 6 0 3-4 5-9 3"/></svg><span>Adobe Photoshop</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/ghidra.svg" alt="" width="48" height="48" loading="lazy"><span>Ghidra</span>
-            </li>
+          <ul class="skills-logo-grid" role="list" aria-label="Technical skills">
             <li class="skill-logo"><img src="assets/skills/html5.svg" alt="" width="48" height="48" loading="lazy"><span>HTML</span>
             </li>
             <li class="skill-logo"><img src="assets/skills/css3.svg" alt="" width="48" height="48" loading="lazy"><span>CSS</span>
             </li>
             <li class="skill-logo"><img src="assets/skills/javascript.svg" alt="" width="48" height="48" loading="lazy"><span>JavaScript</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/typescript.svg" alt="" width="48" height="48" loading="lazy"><span>TypeScript</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/react.svg" alt="" width="48" height="48" loading="lazy"><span>React</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/bootstrap.svg" alt="" width="48" height="48" loading="lazy"><span>Bootstrap</span>
             </li>
             <li class="skill-logo">
               <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -140,18 +123,9 @@
               </svg>
               <span>Node.js</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/typescript.svg" alt="" width="48" height="48" loading="lazy"><span>TypeScript</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/react.svg" alt="" width="48" height="48" loading="lazy"><span>React</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/bootstrap.svg" alt="" width="48" height="48" loading="lazy"><span>Bootstrap</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/python.svg" alt="" width="48" height="48" loading="lazy"><span>Python</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/bash.svg" alt="" width="48" height="48" loading="lazy"><span>Bash</span>
-            </li>
             <li class="skill-logo"><img src="assets/skills/php.svg" alt="" width="48" height="48" loading="lazy"><span>PHP</span>
             </li>
+            <li class="skill-logo"><img src="assets/skills/wordpress.svg" alt="" width="48" height="48" loading="lazy"><span>WordPress</span></li>
             <li class="skill-logo"><img src="assets/skills/mysql.svg" alt="" width="48" height="48" loading="lazy"><span>MySQL</span>
             </li>
             <li class="skill-logo">
@@ -163,23 +137,46 @@
               </svg>
               <span>PostgreSQL</span>
             </li>
+            <li class="skills-orbit-gap" aria-hidden="true"></li>
+            <li class="skill-logo"><img src="assets/skills/python.svg" alt="" width="48" height="48" loading="lazy"><span>Python</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/bash.svg" alt="" width="48" height="48" loading="lazy"><span>Bash</span>
+            </li>
             <li class="skill-logo"><img src="assets/skills/linux.svg" alt="" width="48" height="48" loading="lazy"><span>Linux</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/jira.svg" alt="" width="48" height="48" loading="lazy"><span>Jira</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/openproject.svg" alt="" width="48" height="48" loading="lazy"><span>OpenProject</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/trello.svg" alt="" width="48" height="48" loading="lazy"><span>Trello</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/lua.svg" alt="" width="48" height="48" loading="lazy"><span>Lua</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/roblox-studio.svg" alt="" width="48" height="48" loading="lazy"><span>Roblox Studio</span>
+            <li class="skill-logo"><img src="assets/skills/ghidra.svg" alt="" width="48" height="48" loading="lazy"><span>Ghidra</span>
             </li>
             <li class="skill-logo"><img src="assets/skills/git.svg" alt="" width="48" height="48" loading="lazy"><span>Git</span>
             </li>
             <li class="skill-logo"><img src="assets/skills/github.svg" alt="" width="48" height="48" loading="lazy"><span>GitHub</span>
             </li>
-          <li class="skill-logo"><img src="assets/skills/wordpress.svg" alt="" width="48" height="48" loading="lazy"><span>WordPress</span></li>
+            <li class="skill-logo"><img src="assets/skills/figma.svg" alt="" width="48" height="48" loading="lazy"><span>Figma</span>
+            </li>
+            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#001e36"/><path fill="none" stroke="#31a8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 33V15h6a5.5 5.5 0 0 1 0 11h-6m23-5c-4-2-7-1-7 2 0 3 8 2 8 6 0 3-4 5-9 3"/></svg><span>Adobe Photoshop</span>
+            </li>
+            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="none" stroke="#e87d0d" stroke-linecap="round" stroke-width="4.5" d="m30 9 12 12M9 17h24M5 28l16-11"/><ellipse cx="31" cy="26" rx="15" ry="12" fill="#e87d0d"/><ellipse cx="31" cy="26" rx="10" ry="8" fill="#fff"/><ellipse cx="31" cy="26" rx="7" ry="5.5" fill="#265787"/></svg><span>Blender</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/lua.svg" alt="" width="48" height="48" loading="lazy"><span>Lua</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/roblox-studio.svg" alt="" width="48" height="48" loading="lazy"><span>Roblox Studio</span>
+            </li>
+            <li class="skill-logo">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path fill="#6c38cc" d="M25 2 10 14 8 28l9 17 15 1 9-15-5-14-5-6z"/>
+                <path fill="#a77bf3" d="M25 2 19 17 23 30 32 46l9-15-5-14-5-6z"/>
+                <path fill="#8350e2" d="m25 2-6 15 4 13-15-2 2-14z"/>
+                <path fill="#48218d" d="m8 28 15 2 9 16-15-1z"/>
+                <path fill="#c4a4ff" d="m25 2 6 9-8 19-4-13z"/>
+              </svg>
+              <span>Obsidian</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/jira.svg" alt="" width="48" height="48" loading="lazy"><span>Jira</span>
+            </li>
+            <li class="skills-orbit-gap" aria-hidden="true"></li>
+            <li class="skill-logo"><img src="assets/skills/openproject.svg" alt="" width="48" height="48" loading="lazy"><span>OpenProject</span>
+            </li>
+            <li class="skill-logo"><img src="assets/skills/trello.svg" alt="" width="48" height="48" loading="lazy"><span>Trello</span>
+            </li>
           </ul>
           <div class="skills-extra">
             <h3>Practical skills</h3>
@@ -324,29 +321,27 @@
         </div>
         <h2 id="contact-dialog-title">Let’s get in touch.</h2>
         <p id="contact-dialog-description">Have a proposal, question, or idea?</p>
-        <form id="contact-form" action="https://formsubmit.co/ajax/prait.kirilo@gmail.com" method="POST">
-          <label for="sender-email">Your email address</label>
-          <input id="sender-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        <form id="contact-form" action="https://mail.google.com/mail/" method="get" target="_blank" rel="noopener noreferrer" aria-describedby="contact-gmail-help">
+          <input type="hidden" name="view" value="cm">
+          <input type="hidden" name="fs" value="1">
+          <input type="hidden" name="to" value="prait.kirilo@gmail.com">
           <label for="message-subject">Subject</label>
-          <input id="message-subject" type="text" name="_subject" placeholder="What would you like to discuss?" maxlength="200" required>
+          <input id="message-subject" type="text" name="su" placeholder="What would you like to discuss?" maxlength="200" required>
           <label for="message-body">Message</label>
-          <textarea id="message-body" name="message" rows="5" placeholder="Write your message here…" maxlength="10000" required></textarea>
-          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_template" value="table">
-          <p class="form-privacy">FormSubmit forwards your message to prait.kirilo@gmail.com.</p>
-          <button type="submit" class="button form-submit">Send message <span aria-hidden="true">↗</span></button>
-          <p id="contact-status" role="status" aria-live="polite"></p>
+          <textarea id="message-body" name="body" rows="5" placeholder="Write your message here…" maxlength="10000" required></textarea>
+          <p id="contact-gmail-help" class="form-privacy">Gmail opens in a new tab. Sign in if prompted, then click Send to email Prait from your Gmail account.</p>
+          <button type="submit" class="button form-submit">Continue to Gmail</button>
         </form>
         <div class="dialog-alternatives">
           <h3>Or contact me directly</h3>
-          <a href="mailto:prait.kirilo@gmail.com"><span>Email</span>prait.kirilo@gmail.com ↗</a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prait.kirilo%40gmail.com" target="_blank" rel="noopener noreferrer"><span>Gmail</span>prait.kirilo@gmail.com</a>
           <a href="tel:+37256887456"><span>Phone</span>+372 5688 7456 ↗</a>
           <a href="https://www.linkedin.com/in/prait-kirilo-768bb8351/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>Prait Kirilo ↗</a>
         </div>
       </div>
     </dialog>
-    <script src="contact.js?v=25" defer></script>
-    <script src="main.js?v=42" defer></script>
+    <script src="contact.js?v=26" defer></script>
+    <script src="main.js?v=47" defer></script>
   </body>
 </html>
 

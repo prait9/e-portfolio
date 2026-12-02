@@ -178,22 +178,6 @@ h1 {
   color: var(--paper);
 }
 
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 25px;
-}
-
-.hero-tags span {
-  font-size: 11px;
-  letter-spacing: .3px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 7px 10px;
-  background: var(--surface);
-}
-
 .portrait {
   background: var(--soft);
   border-color: var(--surface);
@@ -204,11 +188,6 @@ h1 {
 .portrait svg {
   fill: var(--muted);
   opacity: .4;
-}
-
-.photo-button {
-  color: var(--ink);
-  border-color: var(--muted);
 }
 
 .portrait-note {
@@ -394,10 +373,6 @@ h1 {
     letter-spacing: -2.2px;
   }
 
-  .hero-tags {
-    gap: 6px;
-  }
-
   .portrait-note {
     right: 5%;
   }
@@ -564,12 +539,6 @@ h1 {
   width: 48px;
   height: 48px;
   object-fit: contain;
-  transition: transform .2s ease;
-  transform-origin: center;
-}
-
-.skill-logo:hover :is(img,svg) {
-  transform: scale(1.15);
 }
 
 .skill-logo span {
@@ -597,13 +566,6 @@ h1 {
 
   .skill-logo {
     min-height: 100px;
-  }
-
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .skill-logo :is(img,svg) {
-    transition: none;
   }
 
 }
@@ -713,8 +675,6 @@ h1 {
 
 .skills-extra {
   margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid var(--line);
 }
 
 .skills-extra>h3 {
@@ -884,7 +844,7 @@ header nav {
   margin-top: 8px;
 }
 
-#contact-form input:not(.form-honey),#contact-form textarea {
+#contact-form input:not([type="hidden"]),#contact-form textarea {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -909,12 +869,8 @@ header nav {
   outline-offset: 2px;
 }
 
-.form-honey {
-  display: none;
-}
-
 .form-privacy {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--muted);
   margin: 5px 0;
@@ -926,25 +882,6 @@ header nav {
   cursor: pointer;
   font-weight: 600;
   margin-top: 5px;
-}
-
-.form-submit:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
-#contact-status {
-  font-size: 12px;
-  line-height: 1.7;
-  margin: 4px 0 0;
-}
-
-#contact-status[data-state="error"] {
-  color: var(--ink);
-}
-
-#contact-status[data-state="success"] {
-  color: var(--green);
 }
 
 .dialog-alternatives {
@@ -1219,45 +1156,163 @@ header nav {
 }
 
 #skills .skills-showcase {
-  min-width: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 800px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: 270px;
 }
 
 #skills .skills-logo-grid {
-  grid-template-columns: repeat(7,minmax(0,1fr));
-  gap: 16px;
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
 }
 
-@media(max-width:800px) {
-  #skills .skills-logo-grid {
-    grid-template-columns: repeat(4,minmax(0,1fr));
-  }
-
+#skills .skills-logo-grid > li {
+  position: absolute;
+  top: var(--skills-y);
+  left: var(--skills-x);
 }
 
-@media(max-width:480px) {
-  #skills .skills-logo-grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 10px;
-  }
-
+#skills .skill-logo {
+  width: min(108px, 9.2%);
+  height: 88px;
+  min-height: 0;
+  translate: -50% -50%;
+  gap: 5px;
+  padding: 3px 4px;
+  background: var(--surface);
+  text-align: center;
+  pointer-events: auto;
 }
 
-@media(min-width:1000px) {
-  #skills .skills-logo-grid {
-    grid-template-columns: repeat(8,minmax(0,1fr));
-  }
+#skills .skill-logo :is(img, svg) {
+  flex: none;
+}
 
+#skills .skill-logo span {
+  max-width: 100%;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+#skills .skills-extra {
+  width: min(65%, 42rem);
+  margin: 0;
 }
 
 [data-theme="dark"] .skill-logo img[src$="github.svg"] {
   filter: invert(1);
 }
 
-@media(min-width:1100px) {
-  #skills .skills-logo-grid {
-    grid-template-columns: repeat(9,minmax(0,1fr));
+/* Clockwise from the upper-left edge, following the two inward bends. */
+#skills .skills-logo-grid > li:nth-child(1) { --skills-x: 9%; --skills-y: 18%; }
+#skills .skills-logo-grid > li:nth-child(2) { --skills-x: 18.6%; --skills-y: 13%; }
+#skills .skills-logo-grid > li:nth-child(3) { --skills-x: 28%; --skills-y: 7%; }
+#skills .skills-logo-grid > li:nth-child(4) { --skills-x: 39%; --skills-y: 17%; }
+#skills .skills-logo-grid > li:nth-child(5) { --skills-x: 50%; --skills-y: 29%; }
+#skills .skills-logo-grid > li:nth-child(6) { --skills-x: 61%; --skills-y: 25%; }
+#skills .skills-logo-grid > li:nth-child(7) { --skills-x: 72%; --skills-y: 15%; }
+#skills .skills-logo-grid > li:nth-child(8) { --skills-x: 81.4%; --skills-y: 8%; }
+#skills .skills-logo-grid > li:nth-child(9) { --skills-x: 91%; --skills-y: 18%; }
+#skills .skills-logo-grid > li:nth-child(10) { --skills-x: 93.5%; --skills-y: 29.5%; }
+#skills .skills-logo-grid > li:nth-child(11) { --skills-x: 95%; --skills-y: 41%; }
+#skills .skills-logo-grid > li:nth-child(12) { --skills-x: 95%; --skills-y: 52.5%; }
+#skills .skills-logo-grid > li:nth-child(13) { --skills-x: 95%; --skills-y: 64%; }
+#skills .skills-logo-grid > li:nth-child(14) { --skills-x: 93.5%; --skills-y: 75.5%; }
+#skills .skills-logo-grid > li:nth-child(15) { --skills-x: 91%; --skills-y: 87%; }
+#skills .skills-logo-grid > li:nth-child(16) { --skills-x: 81.4%; --skills-y: 93%; }
+#skills .skills-logo-grid > li:nth-child(17) { --skills-x: 72%; --skills-y: 88%; }
+#skills .skills-logo-grid > li:nth-child(18) { --skills-x: 61%; --skills-y: 78%; }
+#skills .skills-logo-grid > li:nth-child(19) { --skills-x: 50%; --skills-y: 72%; }
+#skills .skills-logo-grid > li:nth-child(20) { --skills-x: 39%; --skills-y: 82%; }
+#skills .skills-logo-grid > li:nth-child(21) { --skills-x: 28%; --skills-y: 92%; }
+#skills .skills-logo-grid > li:nth-child(22) { --skills-x: 18.6%; --skills-y: 93%; }
+#skills .skills-logo-grid > li:nth-child(23) { --skills-x: 9%; --skills-y: 87%; }
+#skills .skills-logo-grid > li:nth-child(24) { --skills-x: 6.5%; --skills-y: 75.5%; }
+#skills .skills-logo-grid > li:nth-child(25) { --skills-x: 5%; --skills-y: 64%; }
+#skills .skills-logo-grid > li:nth-child(26) { --skills-x: 5%; --skills-y: 52.5%; }
+#skills .skills-logo-grid > li:nth-child(27) { --skills-x: 5%; --skills-y: 41%; }
+#skills .skills-logo-grid > li:nth-child(28) { --skills-x: 6.5%; --skills-y: 29.5%; }
+
+@media (max-width: 1023px) {
+  #skills .skill-logo :is(img, svg) {
+    width: 38px;
+    height: 38px;
   }
 
+  #skills .skill-logo span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 760px) {
+  #skills .skills-showcase {
+    min-height: 765px;
+    max-width: 600px;
+    padding-block: 210px;
+  }
+
+  #skills .skill-logo {
+    width: min(88px, calc(25% - 13px));
+    height: 70px;
+    gap: 3px;
+  }
+
+  #skills .skill-logo :is(img, svg) {
+    width: 28px;
+    height: 28px;
+  }
+
+  #skills .skills-extra {
+    width: 49%;
+    overflow-wrap: anywhere;
+  }
+
+  #skills .skills-extra-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  /* Two short staggered rows make each bend legible on a narrow screen. */
+  #skills .skills-logo-grid > li:nth-child(1) { --skills-x: 14%; --skills-y: 125px; }
+  #skills .skills-logo-grid > li:nth-child(2) { --skills-x: 14%; --skills-y: 44px; }
+  #skills .skills-logo-grid > li:nth-child(3) { --skills-x: 38%; --skills-y: 40px; }
+  #skills .skills-logo-grid > li:nth-child(4) { --skills-x: 38%; --skills-y: 153px; }
+  #skills .skills-logo-grid > li:nth-child(5) { --skills-x: 62%; --skills-y: 165px; }
+  #skills .skills-logo-grid > li:nth-child(6) { --skills-x: 62%; --skills-y: 52px; }
+  #skills .skills-logo-grid > li:nth-child(7) { --skills-x: 86%; --skills-y: 44px; }
+  #skills .skills-logo-grid > li:nth-child(8) { --skills-x: 86%; --skills-y: 125px; }
+  #skills .skills-logo-grid > li:nth-child(9) { --skills-x: 87%; --skills-y: calc(125px + (100% - 250px) * 0.1428571); }
+  #skills .skills-logo-grid > li:nth-child(10) { --skills-x: 88%; --skills-y: calc(125px + (100% - 250px) * 0.2857143); }
+  #skills .skills-logo-grid > li:nth-child(11) { --skills-x: 88.8%; --skills-y: calc(125px + (100% - 250px) * 0.4285714); }
+  #skills .skills-logo-grid > li:nth-child(12) { --skills-x: 88.8%; --skills-y: calc(125px + (100% - 250px) * 0.5714286); }
+  #skills .skills-logo-grid > li:nth-child(13) { --skills-x: 88%; --skills-y: calc(125px + (100% - 250px) * 0.7142857); }
+  #skills .skills-logo-grid > li:nth-child(14) { --skills-x: 87%; --skills-y: calc(125px + (100% - 250px) * 0.8571429); }
+  #skills .skills-logo-grid > li:nth-child(15) { --skills-x: 86%; --skills-y: calc(100% - 125px); }
+  #skills .skills-logo-grid > li:nth-child(16) { --skills-x: 86%; --skills-y: calc(100% - 44px); }
+  #skills .skills-logo-grid > li:nth-child(17) { --skills-x: 62%; --skills-y: calc(100% - 40px); }
+  #skills .skills-logo-grid > li:nth-child(18) { --skills-x: 62%; --skills-y: calc(100% - 164px); }
+  #skills .skills-logo-grid > li:nth-child(19) { --skills-x: 38%; --skills-y: calc(100% - 168px); }
+  #skills .skills-logo-grid > li:nth-child(20) { --skills-x: 38%; --skills-y: calc(100% - 51px); }
+  #skills .skills-logo-grid > li:nth-child(21) { --skills-x: 14%; --skills-y: calc(100% - 43px); }
+  #skills .skills-logo-grid > li:nth-child(22) { --skills-x: 14%; --skills-y: calc(100% - 125px); }
+  #skills .skills-logo-grid > li:nth-child(23) { --skills-x: 13%; --skills-y: calc(125px + (100% - 250px) * 0.8571429); }
+  #skills .skills-logo-grid > li:nth-child(24) { --skills-x: 12%; --skills-y: calc(125px + (100% - 250px) * 0.7142857); }
+  #skills .skills-logo-grid > li:nth-child(25) { --skills-x: 11.200000000000003%; --skills-y: calc(125px + (100% - 250px) * 0.5714286); }
+  #skills .skills-logo-grid > li:nth-child(26) { --skills-x: 11.200000000000003%; --skills-y: calc(125px + (100% - 250px) * 0.4285714); }
+  #skills .skills-logo-grid > li:nth-child(27) { --skills-x: 12%; --skills-y: calc(125px + (100% - 250px) * 0.2857143); }
+  #skills .skills-logo-grid > li:nth-child(28) { --skills-x: 13%; --skills-y: calc(125px + (100% - 250px) * 0.1428571); }
+}
+
+#skills .skills-orbit-running .skill-logo {
+  top: 0;
+  left: 0;
 }
 
 #skills {
@@ -1396,6 +1451,25 @@ header nav {
   object-fit: cover;
 }
 
+.project-cover[data-roblox-cover] {
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  padding: clamp(8px, 2.5vw, 22px);
+  background-image: linear-gradient(0deg, #0d2435de, transparent 80%),
+    var(--roblox-cover-image, none),
+    radial-gradient(ellipse at 22% 18%, #34897f, transparent 78%);
+  background-position: center;
+  background-size: cover;
+}
+
+.project-cover-title {
+  color: #fff;
+  font: 800 clamp(.7rem, 2.2vw, 1.5rem)/1.08 Manrope, sans-serif;
+  text-align: left;
+  text-shadow: 0 1px 5px #0a1a26;
+}
+
 .project-cover[data-cover="2"] { --cover-light: #7897d3; --cover-dark: #292a53; }
 .project-cover[data-cover="3"] { --cover-light: #d29669; --cover-dark: #573032; }
 .project-cover[data-cover="4"] { --cover-light: #81a881; --cover-dark: #243f38; }
@@ -1431,6 +1505,12 @@ body:has(.project-preview[open]) {
 
 .project-preview-info {
   padding: clamp(16px, 4vw, 28px);
+}
+
+.project-description {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .project-links {

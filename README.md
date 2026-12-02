@@ -6,19 +6,23 @@ A single-page portfolio showcasing Prait Kirilo’s projects, technical skills, 
 
 - Four overlapping project cards that expand into a larger preview with links to GitHub and the live project.
 - Responsive navigation and a light or dark theme that remembers the visitor’s preference.
-- A contact form powered by FormSubmit and a temporary local portrait preview.
+- A contact form that opens a Gmail draft.
 
 ## Run locally
 
-Open `index.html` in a browser to preview the site. To test the contact form, serve the repository over HTTP using a local server such as the VS Code Live Server extension. The recipient must activate FormSubmit before receiving messages.
+Open `index.html` in a browser to preview the site. The contact form opens a prefilled Gmail draft in a new tab. Visitors sign in to Gmail if prompted, then send the draft from their own account.
 
 ## Add a project
 
-The Projects section starts with four placeholder cards. To fill a slot, edit a `.project-card` button in `index.html`.
+To edit a project or fill a placeholder, edit its `.project-card` button in `index.html`.
 
 1. Set `aria-label` to the project name. This also supplies the title in the expanded preview.
 2. Save the screenshot under `assets/projects/` and replace the placeholder `span` with an image, such as `<img class="project-cover" src="assets/projects/example.webp" alt="Screenshot of the project dashboard">`.
 3. Set `data-github` to the repository URL and `data-live` to the public project URL. Leave either attribute empty if the corresponding link is unavailable.
+
+### Fight The Beast
+
+Set `data-live` on the Fight The Beast card to the public `https://www.roblox.com/games/...` link. Running `scripts/prepare-dist.ps1` with internet access resolves the current Roblox thumbnail and includes it in `dist/index.html`. Preview the `dist` page to see the fetched cover. Run the build again and republish to pick up later thumbnail changes.
 
 ## Repository structure
 
@@ -26,7 +30,7 @@ The Projects section starts with four placeholder cards. To fill a slot, edit a 
 | --- | --- |
 | `index.html` | Page content, project cards, and dialog markup |
 | `styles.css` and `theme.css` | Layout, typography, color themes, and component styles |
-| `main.js` | Navigation, project previews, portrait preview, and footer year |
+| `main.js` | Navigation, project previews, skills orbit, and footer year |
 | `theme.js` and `contact.js` | Theme preferences and contact form behavior |
 | `assets/` | Local images and technology logos |
 | `scripts/prepare-dist.ps1` | Validates local HTML references and refreshes the deployment files |

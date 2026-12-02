@@ -185,16 +185,6 @@ h1 em {
   inset: 0;
 }
 
-.photo-button {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #7f8d75;
-  color: #55664d;
-  font-size: 12px;
-  padding: 5px;
-  cursor: pointer;
-}
-
 .portrait-note {
   position: absolute;
   bottom: 6px;
