@@ -1,13 +1,20 @@
 (() => {
   const intro = document.querySelector('.site-intro');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const section = window.location.hash;
-  if (!intro || reducedMotion.matches || (section && section !== '#introduction')) return;
+  if (!intro || reducedMotion.matches || window.location.hash) return;
 
   const canvas = intro.querySelector('canvas');
   const skip = intro.querySelector('button');
   const context = canvas.getContext('2d');
   if (!context) return;
+
+  try {
+    const visitKey = 'portfolio-intro-seen';
+    if (window.sessionStorage.getItem(visitKey)) return;
+    window.sessionStorage.setItem(visitKey, 'true');
+  } catch {
+    // Section links still bypass the intro when browser storage is unavailable.
+  }
 
   const climbEnd = 2480;
   const dropStart = 2540;

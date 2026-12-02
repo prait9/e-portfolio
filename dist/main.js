@@ -56,7 +56,7 @@
           if (kind === 'live') {
             link.textContent = isRoblox ? 'Play on Roblox' : 'Live project';
           }
-          link.hidden = !url && (isRoblox || !projectDescription.hidden || !projectDetails.hidden);
+          link.hidden = !url && (kind === 'github' || isRoblox || !projectDescription.hidden || !projectDetails.hidden);
           if (url) {
             link.href = url;
             link.removeAttribute('aria-disabled');

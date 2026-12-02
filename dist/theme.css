@@ -751,13 +751,6 @@ h1 {
 }
 
 
-.certificate-licences {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
 @media(max-width:800px) {
   .experience-columns {
     grid-template-columns: 1fr;
@@ -848,7 +841,7 @@ header nav {
 }
 
 .contact-page-layout,
-.free-time-grid {
+.free-time-layout {
   display: grid;
   gap: clamp(16px, 3vw, 32px);
 }
@@ -858,8 +851,14 @@ header nav {
   align-items: start;
 }
 
-.free-time-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+.free-time-layout {
+  align-items: start;
+}
+
+@media (min-width: 801px) {
+  .free-time-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 24vw, 22rem);
+  }
 }
 
 .secondary-card {
@@ -880,6 +879,26 @@ header nav {
   margin: 10px 0 0;
   color: var(--muted);
   line-height: 1.7;
+}
+
+.licence-entry {
+  padding-top: 14px;
+}
+
+.licence-entry + .licence-entry {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.licence-entry h3 {
+  margin: 0;
+  font: 600 1rem Manrope, sans-serif;
+}
+
+.licence-entry p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
 }
 
 
@@ -1500,6 +1519,7 @@ body:has(.project-preview[open]) {
 }
 
 .project-preview-info {
+  display: flow-root;
   padding: clamp(16px, 4vw, 28px);
 }
 
@@ -1536,6 +1556,33 @@ body:has(.project-preview[open]) {
   color: var(--muted);
 }
 
+.project-github-link:not([hidden]) {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0 0 8px 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--green);
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.project-github-link:is(:hover, :focus-visible) {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-github-link:hover { transform: translateY(-2px); }
+}
+
 .project-preview .project-close {
   position: absolute;
   top: 12px;
@@ -1544,5 +1591,6 @@ body:has(.project-preview[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card { transition: none; }
+  .project-card,
+  .project-github-link:not([hidden]) { transition: none; }
 }

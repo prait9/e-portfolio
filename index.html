@@ -6,9 +6,9 @@
     <meta name="description" content="Prait Kirilo portfolio featuring an introduction, projects, skills, and experience.">
     <title>Prait Kirilo — Portfolio</title>
     <link rel="stylesheet" href="styles.css?v=44">
-    <link rel="stylesheet" href="theme.css?v=67">
+    <link rel="stylesheet" href="theme.css?v=70">
     <link rel="stylesheet" href="intro.css?v=4">
-    <script src="intro.js?v=9" defer blocking="render"></script>
+    <script src="intro.js?v=10" defer blocking="render"></script>
     <script src="theme.js?v=25"></script>
   </head>
   <body>
@@ -73,7 +73,7 @@
           <h2>Projects</h2>
         </div>
         <div class="project-deck">
-          <button type="button" class="project-card" aria-label="Fight The Beast" aria-haspopup="dialog" data-description="A Roblox game we built using AI automation, GitHub, Obsidian, Blender, and Figma." data-gameplay="In the game, you fight and collect bosses, then earn passive income to buy upgrades and take on stronger bosses." data-roblox-project data-github="" data-live="">
+          <button type="button" class="project-card" aria-label="Fight The Beast" aria-haspopup="dialog" data-description="A Roblox game we built using AI automation, GitHub, Obsidian, Blender, and Figma." data-gameplay="In the game, you fight and collect bosses, then earn passive income to buy upgrades and take on stronger bosses." data-roblox-project data-github="https://github.com/prait9/Fight-The-Beast" data-live="">
             <span class="project-cover" data-roblox-cover>
               <img data-roblox-thumbnail src="assets/projects/fight-the-beast-thumbnail.png" width="1672" height="941" loading="lazy" alt="Fight The Beast Roblox game artwork">
               <span class="project-cover-title" aria-hidden="true">Fight The Beast</span>
@@ -95,12 +95,12 @@
         <dialog id="project-preview" class="project-preview">
           <div class="project-preview-art"></div>
           <div class="project-preview-info">
+            <a class="project-github-link" data-project-link="github" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
             <h3 id="project-title"></h3>
             <p id="project-description" class="project-description" hidden></p>
             <p id="project-gameplay" class="project-description" hidden></p>
             <div class="project-details" hidden></div>
             <div class="project-links">
-              <a data-project-link="github" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a data-project-link="live" target="_blank" rel="noopener noreferrer">Live project</a>
             </div>
           </div>
@@ -297,52 +297,7 @@
             <p class="certificate-issuer">TECHIN, Vilnius, Lithuania</p>
             <p>Practical skills in HTML, CSS and JavaScript, Git and GitHub, Agile and Scrum, JIRA, teamwork, and building websites from visual requirements and technical documentation.</p>
           </article>
-          <div class="certificate-licences">
-            <article class="certificate-card">
-              <div class="certificate-header">
-                <h4>Estonian driving licence</h4>
-                <time datetime="2026">2026</time>
-              </div>
-              <p>Category B</p>
-            </article>
-            <article class="certificate-card">
-              <div class="certificate-header">
-                <h4>International boat licence</h4>
-                <time datetime="2025">2025</time>
-              </div>
-              <p>Vessels up to 24 m</p>
-            </article>
-          </div>
         </section>
-      </section>
-      <section id="other-skills" class="section" aria-labelledby="markets-heading">
-        <div class="market-panel">
-          <div class="market-candle-background" aria-hidden="true">
-            <svg class="market-candles" viewBox="0 -9.5 1410 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-              <g class="market-candles-up" transform="translate(0 -46.4) scale(1 1.45)">
-                <path d="M35 90.6V98.7 M50 78.2V82.2 M50 84.1V85.0 M80 89.9V93.3 M80 94.6V98.5 M95 81.6V86.9 M140 94.6V95.5 M155 95.5V100.7 M170 39.5V52.0 M170 69.4V71.8 M230 59.5V61.6 M245 51.2V56.3 M275 55.1V56.3 M320 57.9V59.0 M320 60.2V64.5 M335 51.6V56.0 M335 59.0V72.6 M395 123.4V127.1 M440 130.4V139.6 M515 106.0V109.2 M515 138.8V141.3 M545 97.7V103.2 M575 93.5V104.5 M575 105.8V108.4 M590 97.1V97.8 M605 86.0V91.0 M605 97.8V99.9 M650 103.3V108.5 M665 97.6V111.4 M770 146.8V149.9 M785 145.4V149.7 M800 136.4V140.5 M800 143.5V148.7 M830 99.6V102.0 M830 149.0V151.5 M845 77.4V79.3 M890 67.5V69.8 M935 82.5V84.4 M980 80.6V81.2 M980 91.1V92.2 M1040 122.6V124.5 M1040 128.7V130.7 M1085 122.6V124.4 M1100 124.4V129.6 M1130 128.3V132.7 M1145 97.0V97.9 M1145 132.7V137.3 M1220 91.5V94.1 M1250 88.1V91.3 M1250 95.9V97.4 M1295 117.4V120.3 M1295 121.5V124.3 M1325 116.4V121.8 M1325 127.1V129.9 M1370 117.1V121.1 M1370 129.8V130.9 M1385 121.1V125.5 M1400 115.1V118.7"/>
-                <path stroke-width="8" d="M35 84.1V90.6 M50 82.2V84.1 M80 93.3V94.6 M95 86.9V93.3 M140 95.5V100.1 M155 69.4V95.5 M170 52.0V69.4 M230 61.6V66.9 M245 56.3V61.6 M260 55.1V56.3 M275 52.8V55.1 M320 59.0V60.2 M335 56.0V59.0 M395 118.9V123.4 M440 119.3V130.4 M515 109.2V138.8 M530 108.0V109.2 M545 103.2V108.0 M575 104.5V105.8 M590 97.8V104.5 M605 91.0V97.8 M650 97.6V103.3 M665 96.2V97.6 M710 133.2V144.9 M770 145.4V146.8 M785 143.5V145.4 M800 140.5V143.5 M830 102.0V149.0 M845 79.3V102.0 M875 75.9V80.6 M890 69.8V75.9 M935 80.8V82.5 M980 81.2V91.1 M1040 124.5V128.7 M1085 124.4V129.6 M1100 121.2V124.4 M1130 132.7V134.0 M1145 97.9V132.7 M1190 99.1V100.4 M1220 94.1V100.4 M1250 91.3V95.9 M1295 120.3V121.5 M1325 121.8V127.1 M1370 121.1V129.8 M1385 119.9V121.1 M1400 118.7V119.9"/>
-              </g>
-              <g class="market-candles-down" transform="translate(0 -46.4) scale(1 1.45)">
-                <path d="M5 81.7V86.7 M5 87.9V93.2 M65 77.9V82.2 M110 84.5V86.9 M110 93.7V95.4 M200 54.8V56.1 M200 58.6V63.0 M215 54.7V58.6 M290 48.5V52.8 M290 55.9V57.4 M350 99.6V102.2 M365 91.8V99.6 M365 120.4V123.0 M380 123.4V126.9 M410 114.8V118.9 M410 124.9V129.5 M425 130.4V139.7 M455 121.1V123.4 M470 118.0V121.1 M470 132.6V133.7 M485 123.6V132.6 M485 135.5V137.3 M500 133.7V135.5 M500 138.8V139.9 M560 105.8V110.0 M620 88.4V91.0 M620 100.8V105.6 M635 103.3V104.0 M680 90.8V96.2 M680 129.3V133.1 M695 128.0V129.3 M695 144.9V145.6 M725 131.3V133.2 M755 141.9V143.7 M755 146.8V151.1 M815 139.9V140.5 M905 68.2V69.8 M905 73.1V80.5 M920 71.7V73.1 M920 82.5V85.8 M950 77.3V80.8 M950 85.0V87.6 M965 91.1V101.9 M995 76.3V81.2 M995 83.6V87.0 M1010 80.7V83.6 M1025 123.2V125.4 M1055 122.1V124.5 M1055 128.3V130.3 M1070 125.4V128.3 M1070 129.6V133.6 M1115 134.0V135.8 M1160 96.2V97.9 M1160 99.1V101.7 M1175 100.4V105.5 M1205 95.8V99.1 M1205 100.4V101.9 M1265 119.2V120.4 M1280 121.5V124.5 M1340 123.0V134.7 M1355 119.5V123.0"/>
-                <path stroke-width="8" d="M5 86.7V87.9 M20 87.9V90.6 M65 82.2V94.6 M110 86.9V93.7 M125 93.7V100.1 M185 52.0V56.1 M200 56.1V58.6 M215 58.6V66.9 M290 52.8V55.9 M305 55.9V60.2 M350 56.0V99.6 M365 99.6V120.4 M380 120.4V123.4 M410 118.9V124.9 M425 124.9V130.4 M455 119.3V121.1 M470 121.1V132.6 M485 132.6V135.5 M500 135.5V138.8 M560 103.2V105.8 M620 91.0V100.8 M635 100.8V103.3 M680 96.2V129.3 M695 129.3V144.9 M725 133.2V136.1 M740 136.1V143.7 M755 143.7V146.8 M815 140.5V149.0 M860 79.3V80.6 M905 69.8V73.1 M920 73.1V82.5 M950 80.8V85.0 M965 85.0V91.1 M995 81.2V83.6 M1010 83.6V125.4 M1025 125.4V128.7 M1055 124.5V128.3 M1070 128.3V129.6 M1115 121.2V134.0 M1160 97.9V99.1 M1175 99.1V100.4 M1205 99.1V100.4 M1235 94.1V95.9 M1265 91.3V119.2 M1280 119.2V121.5 M1310 120.3V127.1 M1340 121.8V123.0 M1355 123.0V129.8"/>
-              </g>
-            </svg>
-          </div>
-          <h2 id="markets-heading">Investing Experience</h2>
-          <div class="market-profiles">
-            <article class="market-profile">
-              <h3>Proprietary Markets Specialist</h3>
-              <p>I trade leveraged futures through partnerships with specialized funding firms that provide access to allocated capital for trading in global markets. My focus is on strategic execution, disciplined risk management, and identifying high-probability opportunities in futures markets.</p>
-              <p>Operating within structured capital allocation frameworks, I apply analytical decision-making, market research, and precise execution strategies to pursue consistent, risk-adjusted performance.</p>
-            </article>
-            <article class="market-profile">
-              <h3>Independent Futures Market Operator</h3>
-              <p>Alongside my proprietary trading, I trade leveraged futures in live markets using my own capital. I have 1.5+ years of independent futures trading experience.</p>
-              <p>My approach combines technical market analysis, position management, and capital preservation. I follow a strict trading strategy with clear rules for entries, exits, and risk.</p>
-            </article>
-          </div>
-        </div>
       </section>
       <footer id="contact" class="contact">
         <div class="footer-bottom">
@@ -357,7 +312,7 @@
         </div>
       </footer>
     </main>
-    <script src="main.js?v=57" defer></script>
+    <script src="main.js?v=58" defer></script>
   </body>
 </html>
 

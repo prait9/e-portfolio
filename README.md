@@ -12,7 +12,7 @@ A single-page portfolio showcasing Prait Kirilo’s projects, technical skills, 
 
 Open `index.html` in a browser to preview the site. The contact form opens a prefilled Gmail draft in a new tab. Visitors sign in to Gmail if prompted, then send the draft from their own account.
 
-The animation plays when the homepage opens at the top and respects the visitor’s reduced-motion preference.
+The animation plays once per browser tab when the homepage opens at the top. Section links open directly, and the animation respects the visitor’s reduced-motion preference.
 
 ## Add a project
 
