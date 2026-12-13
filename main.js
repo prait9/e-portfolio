@@ -29,6 +29,9 @@
     const projectArt = projectPreview.querySelector('.project-preview-art');
     const projectDetails = projectPreview.querySelector('.project-details');
     const projectLinks = projectPreview.querySelectorAll('[data-project-link]');
+    const projectActions = projectPreview.querySelector('.project-links');
+    const githubLink = projectPreview.querySelector('.project-github-link');
+    const playButton = projectPreview.querySelector('.project-play');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let projectAnimation;
 
@@ -50,13 +53,20 @@
         projectTitle.hidden = Boolean(previewCover.querySelector('.project-cover-title'));
         projectTitle.textContent = projectTitle.hidden ? '' : title;
         projectArt.replaceChildren(previewCover);
+        playButton.hidden = !isRoblox || Boolean(card.dataset.live);
+        if (isRoblox) {
+          projectActions.append(githubLink);
+        } else {
+          projectTitle.before(githubLink);
+        }
         projectLinks.forEach(link => {
           const kind = link.dataset.projectLink;
           const url = card.dataset[kind];
           if (kind === 'live') {
-            link.textContent = isRoblox ? 'Play on Roblox' : 'Live project';
+            link.textContent = isRoblox ? 'Play on Roblox' : 'Website';
+            link.classList.toggle('project-play', isRoblox);
           }
-          link.hidden = !url && (kind === 'github' || isRoblox || !projectDescription.hidden || !projectDetails.hidden);
+          link.hidden = !url && (kind !== 'live' || isRoblox || !projectDescription.hidden || !projectDetails.hidden);
           if (url) {
             link.href = url;
             link.removeAttribute('aria-disabled');
@@ -149,7 +159,7 @@
     ];
     const inward = (corner, anchor) => corner.map((value, axis) => {
       const delta = anchor[axis] - value;
-      const radius = (axis ? tileAcross : tileAlong) * 1.4;
+      const radius = axis ? tileAcross : tileAlong;
       return value + Math.sign(delta) * Math.min(radius, Math.abs(delta) * .46);
     });
     return corners.flatMap((corner, index) => {
@@ -187,14 +197,13 @@
           x: previous[0] + (point[0] - previous[0]) * t,
           y: previous[1] + (point[1] - previous[1]) * t,
           distance,
-          crossing: point[2] && step + 1 === steps,
-          bend: length < 9
+          crossing: point[2] && step + 1 === steps
         };
       });
     });
 
     const [first, second] = track.filter(point => point.crossing);
-    const approach = (vertical ? .86 : .9) * (cardWidth + cardHeight);
+    const approach = (vertical ? .86 : .9) * (cardWidth + cardHeight) * (wide ? 1 : 1.2);
     const cruise = 24;
     let duration = 0;
     track.forEach((point, index) => {
@@ -206,10 +215,10 @@
         const crossingSpeed = 1 + 1.4 * approachProgress ** 2 * (3 - 2 * approachProgress);
         const dx = Math.abs(point.x - previous.x);
         const dy = Math.abs(point.y - previous.y);
-        // Diagonal sections need a little more room for the upright boxes.
-        const wideSpeed = wide ? 1 + .32 * (2 * Math.min(dx, dy) / (dx + dy || 1)) : 1;
-        const compactSpeed = vertical && point.bend ? 1.2 : 1;
-        const speed = cruise * Math.max(crossingSpeed, wideSpeed, compactSpeed);
+        // Upright boxes need more clearance on the tighter diagonal turns.
+        const diagonal = 2 * Math.min(dx, dy) / (dx + dy || 1);
+        const turnSpeed = 1 + (wide ? .32 : 1.6) * diagonal;
+        const speed = cruise * Math.max(crossingSpeed, turnSpeed);
         duration += (point.distance - previous.distance) / speed;
       }
       point.time = duration;

@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Prait Kirilo portfolio featuring an introduction, projects, skills, and experience.">
+    <meta
+      name="description"
+      content="Prait Kirilo portfolio featuring an introduction, projects, skills, and experience."
+    >
     <title>Prait Kirilo — Portfolio</title>
     <link rel="stylesheet" href="styles.css?v=44">
     <link rel="stylesheet" href="theme.css?v=70">
@@ -11,11 +14,15 @@
     <script src="intro.js?v=10" defer blocking="render"></script>
     <script src="theme.js?v=25"></script>
   </head>
+
   <body>
+    <!-- Homepage cutscene -->
     <div class="site-intro" hidden>
       <canvas class="site-intro-canvas" aria-hidden="true"></canvas>
       <button class="site-intro-skip" type="button">Skip intro</button>
     </div>
+
+    <!-- Site navigation -->
     <div class="site-header">
       <header>
         <a href="#introduction" class="brand">Prait Kirilo<span>.</span></a>
@@ -29,23 +36,75 @@
         </nav>
         <div class="header-tools">
           <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+            </svg>
+          </button>
         </div>
       </header>
     </div>
+
     <main>
+      <!-- Introduction -->
       <section id="introduction" class="hero">
         <div class="market-background" aria-hidden="true">
+          <!-- Animated candlestick chart -->
           <svg viewBox="0 90 900 440" preserveAspectRatio="xMidYMid slice" focusable="false">
             <defs>
-              <path id="hero-trend" pathLength="100" d="M22.0 452L107.1 414L192.2 427L277.3 346L362.4 362L447.5 300L532.5 315L617.6 232L702.7 252L787.8 174L872.9 131"/>
+              <path
+                id="hero-trend"
+                pathLength="100"
+                d="M22.0 452L107.1 414L192.2 427L277.3 346L362.4 362L447.5 300L532.5 315L617.6 232L702.7
+                   252L787.8 174L872.9 131"
+              />
               <filter id="hero-trend-glow" x="-20%" y="-30%" width="140%" height="160%">
                 <feGaussianBlur stdDeviation="4"/>
               </filter>
             </defs>
             <g class="hero-candle-series">
-              <path d="M22.0 462.8V473.1 M34.7 450.1V475.3 M47.4 448.6V453.5 M60.1 447.8V462.0 M72.8 435.5V459.9 M85.5 437.0V441.6 M98.2 437.0V443.4 M110.9 432.6V442.7 M136.3 427.9V442.1 M174.4 424.4V450.6 M187.1 448.7V452.7 M199.8 433.6V456.1 M212.5 428.7V438.7 M225.2 402.6V432.8 M237.9 404.1V413.8 M250.6 393.3V415.9 M263.3 370.0V393.3 M276.0 359.9V377.4 M288.7 353.5V374.3 M301.4 372.0V380.3 M314.1 366.9V380.6 M326.8 366.3V376.5 M352.2 361.9V378.1 M377.6 371.9V376.4 M390.3 364.9V377.1 M403.0 335.0V369.3 M428.4 331.8V345.8 M441.1 318.5V336.4 M453.8 319.2V327.1 M466.5 318.1V327.1 M479.2 316.6V329.5 M491.9 324.7V336.9 M517.3 315.8V343.4 M530.0 317.7V339.8 M555.4 314.0V329.5 M568.1 295.0V326.0 M580.8 278.4V297.3 M593.5 258.6V282.9 M606.2 245.2V264.6 M618.9 241.4V257.8 M631.6 238.1V262.0 M644.3 251.1V264.7 M657.0 252.7V262.3 M669.7 249.4V257.5 M682.4 257.5V269.8 M695.1 259.6V279.1 M707.8 267.4V279.9 M720.5 238.8V273.9 M733.2 240.4V250.0 M745.9 215.5V247.0 M758.6 210.9V220.4 M771.3 193.1V217.3 M784.0 195.5V202.9 M796.7 182.2V207.1 M809.4 174.7V186.2 M834.8 163.2V176.1 M847.5 150.9V177.8 M860.2 137.5V150.9 M872.9 143.1V152.2"/>
-              <path stroke-width="5" d="M22.0 468.0v2.7 M34.7 453.5v17.2 M47.4 453.3v2.0 M60.1 453.3v2.9 M72.8 439.1v17.1 M85.5 439.1v2.5 M98.2 437.0v4.6 M110.9 437.0v3.3 M123.6 430.8v9.5 M136.3 430.8v5.9 M149.0 431.5v5.1 M161.7 429.0v2.5 M174.4 429.0v21.5 M187.1 450.6v2.0 M199.8 438.7v11.9 M212.5 432.8v5.9 M225.2 405.8v27.0 M237.9 405.8v3.9 M250.6 393.3v16.4 M263.3 371.8v21.5 M276.0 359.9v11.9 M288.7 359.9v12.1 M301.4 372.0v3.5 M314.1 370.4v5.1 M326.8 370.4v2.0 M339.5 370.7v5.1 M352.2 366.7v9.1 M364.9 366.7v5.2 M377.6 371.9v2.0 M390.3 364.9v8.2 M403.0 339.3v25.6 M415.7 339.3v2.0 M428.4 331.8v7.6 M441.1 323.3v8.5 M453.8 323.3v3.8 M466.5 320.1v7.0 M479.2 320.1v4.6 M491.9 324.7v9.0 M504.6 315.8v17.8 M517.3 315.8v22.4 M530.0 320.0v18.2 M542.7 320.0v9.5 M555.4 319.5v10.0 M568.1 295.0v24.6 M580.8 282.9v12.0 M593.5 260.9v22.0 M606.2 251.3v9.6 M618.9 241.4v9.9 M631.6 241.4v14.3 M644.3 255.7v4.6 M657.0 252.7v7.6 M669.7 252.7v4.8 M682.4 257.5v7.4 M695.1 264.9v12.0 M707.8 270.6v6.2 M720.5 243.4v27.2 M733.2 243.4v2.0 M745.9 220.4v23.6 M758.6 214.7v5.7 M771.3 199.3v15.4 M784.0 199.3v3.5 M796.7 186.2v16.7 M809.4 179.9v6.2 M822.1 168.6v11.4 M834.8 168.6v5.9 M847.5 150.9v23.5 M860.2 143.1v7.8 M872.9 143.1v5.1"/>
+              <path
+                d="M22.0 462.8V473.1 M34.7 450.1V475.3 M47.4 448.6V453.5 M60.1 447.8V462.0 M72.8 435.5V459.9
+                   M85.5 437.0V441.6 M98.2 437.0V443.4 M110.9 432.6V442.7 M136.3 427.9V442.1 M174.4
+                   424.4V450.6 M187.1 448.7V452.7 M199.8 433.6V456.1 M212.5 428.7V438.7 M225.2 402.6V432.8
+                   M237.9 404.1V413.8 M250.6 393.3V415.9 M263.3 370.0V393.3 M276.0 359.9V377.4 M288.7
+                   353.5V374.3 M301.4 372.0V380.3 M314.1 366.9V380.6 M326.8 366.3V376.5 M352.2 361.9V378.1
+                   M377.6 371.9V376.4 M390.3 364.9V377.1 M403.0 335.0V369.3 M428.4 331.8V345.8 M441.1
+                   318.5V336.4 M453.8 319.2V327.1 M466.5 318.1V327.1 M479.2 316.6V329.5 M491.9 324.7V336.9
+                   M517.3 315.8V343.4 M530.0 317.7V339.8 M555.4 314.0V329.5 M568.1 295.0V326.0 M580.8
+                   278.4V297.3 M593.5 258.6V282.9 M606.2 245.2V264.6 M618.9 241.4V257.8 M631.6 238.1V262.0
+                   M644.3 251.1V264.7 M657.0 252.7V262.3 M669.7 249.4V257.5 M682.4 257.5V269.8 M695.1
+                   259.6V279.1 M707.8 267.4V279.9 M720.5 238.8V273.9 M733.2 240.4V250.0 M745.9 215.5V247.0
+                   M758.6 210.9V220.4 M771.3 193.1V217.3 M784.0 195.5V202.9 M796.7 182.2V207.1 M809.4
+                   174.7V186.2 M834.8 163.2V176.1 M847.5 150.9V177.8 M860.2 137.5V150.9 M872.9 143.1V152.2"
+              />
+              <path
+                stroke-width="5"
+                d="M22.0 468.0v2.7 M34.7 453.5v17.2 M47.4 453.3v2.0 M60.1 453.3v2.9 M72.8 439.1v17.1 M85.5
+                   439.1v2.5 M98.2 437.0v4.6 M110.9 437.0v3.3 M123.6 430.8v9.5 M136.3 430.8v5.9 M149.0
+                   431.5v5.1 M161.7 429.0v2.5 M174.4 429.0v21.5 M187.1 450.6v2.0 M199.8 438.7v11.9 M212.5
+                   432.8v5.9 M225.2 405.8v27.0 M237.9 405.8v3.9 M250.6 393.3v16.4 M263.3 371.8v21.5 M276.0
+                   359.9v11.9 M288.7 359.9v12.1 M301.4 372.0v3.5 M314.1 370.4v5.1 M326.8 370.4v2.0 M339.5
+                   370.7v5.1 M352.2 366.7v9.1 M364.9 366.7v5.2 M377.6 371.9v2.0 M390.3 364.9v8.2 M403.0
+                   339.3v25.6 M415.7 339.3v2.0 M428.4 331.8v7.6 M441.1 323.3v8.5 M453.8 323.3v3.8 M466.5
+                   320.1v7.0 M479.2 320.1v4.6 M491.9 324.7v9.0 M504.6 315.8v17.8 M517.3 315.8v22.4 M530.0
+                   320.0v18.2 M542.7 320.0v9.5 M555.4 319.5v10.0 M568.1 295.0v24.6 M580.8 282.9v12.0 M593.5
+                   260.9v22.0 M606.2 251.3v9.6 M618.9 241.4v9.9 M631.6 241.4v14.3 M644.3 255.7v4.6 M657.0
+                   252.7v7.6 M669.7 252.7v4.8 M682.4 257.5v7.4 M695.1 264.9v12.0 M707.8 270.6v6.2 M720.5
+                   243.4v27.2 M733.2 243.4v2.0 M745.9 220.4v23.6 M758.6 214.7v5.7 M771.3 199.3v15.4 M784.0
+                   199.3v3.5 M796.7 186.2v16.7 M809.4 179.9v6.2 M822.1 168.6v11.4 M834.8 168.6v5.9 M847.5
+                   150.9v23.5 M860.2 143.1v7.8 M872.9 143.1v5.1"
+              />
             </g>
             <use class="hero-trend-line" href="#hero-trend"/>
             <use class="hero-trend-glow" href="#hero-trend" filter="url(#hero-trend-glow)"/>
@@ -53,7 +112,11 @@
         </div>
         <div>
           <h1>Prait Kirilo</h1>
-          <p class="intro-copy">I study software development at Tartu Vocational College and build my skills in software development and AI automation. I’ve studied cybersecurity independently and continue to learn in high leverage investing.</p>
+          <p class="intro-copy">
+            I study software development at Tartu Vocational College and build my skills in software development
+            and AI automation. I’ve studied cybersecurity independently and continue to learn in high leverage
+            investing.
+          </p>
           <div class="intro-languages">
             <h3>Languages</h3>
             <ul>
@@ -64,143 +127,291 @@
           </div>
         </div>
         <div class="portrait-wrap">
-          <div class="portrait"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="65" r="38"/><path d="M25 190v-22a75 75 0 0 1 150 0v22z"/></svg>
+          <div class="portrait">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="65" r="38"/>
+              <path d="M25 190v-22a75 75 0 0 1 150 0v22z"/>
+            </svg>
           </div>
         </div>
       </section>
+
+      <!-- Projects and shared preview dialog -->
       <section id="projects" class="section">
         <div class="section-top">
           <h2>Projects</h2>
         </div>
         <div class="project-deck">
-          <button type="button" class="project-card" aria-label="Fight The Beast" aria-haspopup="dialog" data-description="A Roblox game we built using AI automation, GitHub, Obsidian, Blender, and Figma." data-gameplay="In the game, you fight and collect bosses, then earn passive income to buy upgrades and take on stronger bosses." data-roblox-project data-github="https://github.com/prait9/Fight-The-Beast" data-live="">
+          <button
+            type="button"
+            class="project-card"
+            aria-label="Fight The Beast"
+            aria-haspopup="dialog"
+            data-description="A Roblox game we built using AI automation, GitHub, Obsidian, Blender, and Figma."
+            data-gameplay="In the game, you fight and collect bosses, then earn passive income to buy upgrades and take on stronger bosses."
+            data-roblox-project
+            data-github="https://github.com/prait9/Fight-The-Beast"
+            data-live=""
+            data-youtube="https://www.youtube.com/@Fight_The_Beast_Ofcl"
+            data-tiktok="https://www.tiktok.com/@fight_the_beast"
+            data-instagram="https://www.instagram.com/fight_the_beast_/"
+          >
             <span class="project-cover" data-roblox-cover>
-              <img data-roblox-thumbnail src="assets/projects/fight-the-beast-thumbnail.png" width="1672" height="941" loading="lazy" alt="Fight The Beast Roblox game artwork">
+              <img data-roblox-thumbnail src="assets/projects/fight-the-beast-thumbnail.png"
+                width="1672"
+                height="941"
+                loading="lazy"
+                alt="Fight The Beast Roblox game artwork"
+              >
               <span class="project-cover-title" aria-hidden="true">Fight The Beast</span>
             </span>
           </button>
-          <button type="button" class="project-card" aria-label="brightrades.eu" aria-haspopup="dialog" data-description="A trading journal where you can connect your broker, keep trade notes, review your profit and loss (P&amp;L), and track your trading days." data-live="https://brightrades.eu/">
+          <button
+            type="button"
+            class="project-card"
+            aria-label="brightrades.eu"
+            aria-haspopup="dialog"
+            data-description="A trading journal where you can connect your broker, keep trade notes, review your profit and loss (P&amp;L), and track your trading days."
+            data-live="https://brightrades.eu/"
+          >
             <span class="project-cover" data-cover="2" aria-hidden="true"><span class="project-cover-title">brightrades.eu</span></span>
           </button>
-          <button type="button" class="project-card" aria-label="SVARA AI" aria-haspopup="dialog" data-description="A voice and chat AI agent for hotel guest requests." data-details="svara-ai-details" data-github="https://github.com/markuserkmann/enginaator-qual-2026">
+          <button
+            type="button"
+            class="project-card"
+            aria-label="SVARA AI"
+            aria-haspopup="dialog"
+            data-description="A voice and chat AI agent for hotel guest requests."
+            data-details="svara-ai-details"
+            data-github="https://github.com/markuserkmann/enginaator-qual-2026"
+          >
             <span class="project-cover" data-cover="3">
-              <img src="assets/projects/svara-ai.png" width="1770" height="1091" loading="lazy" alt="SVARA guest chat showing room details, voice controls, and a message composer">
+              <img
+                src="assets/projects/svara-ai.png"
+                width="1770"
+                height="1091"
+                loading="lazy"
+                alt="SVARA guest chat showing room details, voice controls, and a message composer"
+              >
               <span class="project-cover-title" aria-hidden="true">SVARA AI</span>
             </span>
           </button>
-          <button type="button" class="project-card" aria-label="Project 4" aria-haspopup="dialog" data-github="" data-live="">
-            <span class="project-cover" data-cover="4" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="project-card"
+            aria-label="prominion.eu"
+            aria-haspopup="dialog"
+            data-description="The Prominion website was built with WordPress, HTML, CSS, and JavaScript. It was set up and hosted through Zone."
+            data-live="https://prominion.eu/"
+          >
+            <span class="project-cover" data-cover="4">
+              <img
+                src="assets/projects/prominion-homepage.png"
+                width="1440"
+                height="1080"
+                loading="lazy"
+                alt="Prominion homepage showing its logo, navigation, and customer experience and HR software introduction"
+              >
+              <span class="project-cover-title" aria-hidden="true">prominion.eu</span>
+            </span>
           </button>
         </div>
+
         <dialog id="project-preview" class="project-preview">
           <div class="project-preview-art"></div>
           <div class="project-preview-info">
-            <a class="project-github-link" data-project-link="github" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+            <a
+              class="project-github-link"
+              data-project-link="github"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              GitHub
+            </a>
             <h3 id="project-title"></h3>
             <p id="project-description" class="project-description" hidden></p>
             <p id="project-gameplay" class="project-description" hidden></p>
             <div class="project-details" hidden></div>
             <div class="project-links">
-              <a data-project-link="live" target="_blank" rel="noopener noreferrer">Live project</a>
+              <a data-project-link="live" target="_blank" rel="noopener noreferrer">Website</a>
+              <button type="button" class="project-play" disabled hidden>Play</button>
+              <a class="project-social-link" data-project-link="youtube" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+              <a class="project-social-link" data-project-link="tiktok" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+              </a>
+              <a class="project-social-link" data-project-link="instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
+                </svg>
+              </a>
             </div>
           </div>
           <form method="dialog">
-            <button type="submit" class="dialog-close project-close" aria-label="Close project" autofocus>&times;</button>
+            <button type="submit" class="dialog-close project-close" aria-label="Close project" autofocus>
+              &times;
+            </button>
           </form>
         </dialog>
+
         <template id="svara-ai-details">
           <section>
             <h4>Problem</h4>
-            <p class="project-description">Guest requests arrive by phone, chat, and at the front desk. Staff miss some requests and have no reliable way to tell whether the towels or toiletries guests want are in stock.</p>
+            <p class="project-description">
+              Guest requests arrive by phone, chat, and at the front desk. Staff miss some requests and have no
+              reliable way to tell whether the towels or toiletries guests want are in stock.
+            </p>
           </section>
           <section>
             <h4>How it works</h4>
-            <p class="project-description">Guests speak or type in a chat. Voice streams over WebSockets and is transcribed. OpenAI turns the transcript or typed message into a structured request with the room, item, and quantity. The Express backend reserves items in a single MySQL transaction so stock never drops below zero, then pushes the request to the Nuxt staff dashboard in real time. Staff can also manage inventory and restocking and view monthly usage reports.</p>
+            <p class="project-description">
+              Guests speak or type in a chat. Voice streams over WebSockets and is transcribed. OpenAI turns the
+              transcript or typed message into a structured request with the room, item, and quantity. The
+              Express backend reserves items in a single MySQL transaction so stock never drops below zero, then
+              pushes the request to the Nuxt staff dashboard in real time. Staff can also manage inventory and
+              restocking and view monthly usage reports.
+            </p>
           </section>
         </template>
       </section>
+
+      <!-- Skills and technologies -->
       <section id="skills" class="section skills-layout">
         <div class="skills-ai-background" aria-hidden="true">
           <div class="skills-ai-track">
-            <div class="skills-ai-group"><svg viewBox="0 0 120 120" focusable="false"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(0 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(60 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(120 60 60)"/></g></svg><span>OpenAI</span>
+            <div class="skills-ai-group">
+              <svg viewBox="0 0 120 120" focusable="false">
+                <defs>
+                  <g id="skills-ai-outline" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+                    <rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(0 60 60)"/>
+                    <rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(60 60 60)"/>
+                    <rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(120 60 60)"/>
+                  </g>
+                </defs>
+                <use href="#skills-ai-outline"/>
+              </svg>
+              <span>OpenAI</span>
             </div>
-            <div class="skills-ai-group"><svg viewBox="0 0 120 120" focusable="false"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(0 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(60 60 60)"/><rect x="37" y="12" width="46" height="75" rx="23" transform="rotate(120 60 60)"/></g></svg><span>OpenAI</span>
+            <div class="skills-ai-group">
+              <svg viewBox="0 0 120 120" focusable="false">
+                <use href="#skills-ai-outline"/>
+              </svg>
+              <span>OpenAI</span>
             </div>
           </div>
         </div>
         <h2>Skills and technologies</h2>
         <div class="skills-showcase">
           <ul class="skills-logo-grid" role="list" aria-label="Technical skills">
-            <li class="skill-logo"><img src="assets/skills/html5.svg" alt="" width="48" height="48" loading="lazy"><span>HTML</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/css3.svg" alt="" width="48" height="48" loading="lazy"><span>CSS</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/javascript.svg" alt="" width="48" height="48" loading="lazy"><span>JavaScript</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/typescript.svg" alt="" width="48" height="48" loading="lazy"><span>TypeScript</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/react.svg" alt="" width="48" height="48" loading="lazy"><span>React</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/bootstrap.svg" alt="" width="48" height="48" loading="lazy"><span>Bootstrap</span>
+            <li class="skill-logo">
+              <img src="assets/skills/html5.svg" alt="" width="48" height="48" loading="lazy">
+              <span>HTML</span>
             </li>
             <li class="skill-logo">
-              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path fill="#3c873a" d="M24 2 43 13v22L24 46 5 35V13z"/>
-                <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M21 16v12a3.5 3.5 0 0 1-7 0m20-9c-1-3-9-4-9 1 0 4 9 2 9 7 0 5-8 5-10 1"/>
-              </svg>
+              <img src="assets/skills/css3.svg" alt="" width="48" height="48" loading="lazy">
+              <span>CSS</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/javascript.svg" alt="" width="48" height="48" loading="lazy">
+              <span>JavaScript</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/typescript.svg" alt="" width="48" height="48" loading="lazy">
+              <span>TypeScript</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/react.svg" alt="" width="48" height="48" loading="lazy">
+              <span>React</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/bootstrap.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Bootstrap</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/nodejs.svg" alt="" width="48" height="48" loading="lazy">
               <span>Node.js</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/php.svg" alt="" width="48" height="48" loading="lazy"><span>PHP</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/wordpress.svg" alt="" width="48" height="48" loading="lazy"><span>WordPress</span></li>
-            <li class="skill-logo"><img src="assets/skills/mysql.svg" alt="" width="48" height="48" loading="lazy"><span>MySQL</span>
+            <li class="skill-logo">
+              <img src="assets/skills/php.svg" alt="" width="48" height="48" loading="lazy">
+              <span>PHP</span>
             </li>
             <li class="skill-logo">
-              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path fill="#336791" d="M11 6c4 0 7 2 9 4a14 14 0 0 1 8 0c3-3 6-4 10-4 6 0 8 5 7 12-1 8-5 13-10 14-1 7-5 13-11 13-5 0-8-3-8-7 0-2 2-3 4-2 2 2 4 0 4-3v-4c-2 2-5 3-8 3-7 0-12-6-13-14C2 11 5 6 11 6z"/>
-                <path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 12c-5-5-13-5-13 4 0 6 3 12 8 13 3 1 6 0 8-3m7-14c6-5 13-5 13 3 0 7-4 13-8 14m-15-9c2-3 7-4 10-2 4 2 4 6 3 10-1 7-3 14-8 14-3 0-5-2-5-4 4 2 8-1 8-7V20"/>
-                <circle cx="19" cy="21" r="1.3" fill="#fff"/>
-                <circle cx="31" cy="21" r="1.3" fill="#fff"/>
-              </svg>
+              <img src="assets/skills/wordpress.svg" alt="" width="48" height="48" loading="lazy">
+              <span>WordPress</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/mysql.svg" alt="" width="48" height="48" loading="lazy">
+              <span>MySQL</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/postgresql.svg" alt="" width="48" height="48" loading="lazy">
               <span>PostgreSQL</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/python.svg" alt="" width="48" height="48" loading="lazy"><span>Python</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/bash.svg" alt="" width="48" height="48" loading="lazy"><span>Bash</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/linux.svg" alt="" width="48" height="48" loading="lazy"><span>Linux</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/ghidra.svg" alt="" width="48" height="48" loading="lazy"><span>Ghidra</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/git.svg" alt="" width="48" height="48" loading="lazy"><span>Git</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/github.svg" alt="" width="48" height="48" loading="lazy"><span>GitHub</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/figma.svg" alt="" width="48" height="48" loading="lazy"><span>Figma</span>
-            </li>
-            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#001e36"/><path fill="none" stroke="#31a8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 33V15h6a5.5 5.5 0 0 1 0 11h-6m23-5c-4-2-7-1-7 2 0 3 8 2 8 6 0 3-4 5-9 3"/></svg><span>Adobe Photoshop</span>
-            </li>
-            <li class="skill-logo"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="none" stroke="#e87d0d" stroke-linecap="round" stroke-width="4.5" d="m30 9 12 12M9 17h24M5 28l16-11"/><ellipse cx="31" cy="26" rx="15" ry="12" fill="#e87d0d"/><ellipse cx="31" cy="26" rx="10" ry="8" fill="#fff"/><ellipse cx="31" cy="26" rx="7" ry="5.5" fill="#265787"/></svg><span>Blender</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/lua.svg" alt="" width="48" height="48" loading="lazy"><span>Lua</span>
-            </li>
-            <li class="skill-logo"><img src="assets/skills/roblox-studio.svg" alt="" width="48" height="48" loading="lazy"><span>Roblox Studio</span>
+            <li class="skill-logo">
+              <img src="assets/skills/python.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Python</span>
             </li>
             <li class="skill-logo">
-              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path fill="#6c38cc" d="M25 2 10 14 8 28l9 17 15 1 9-15-5-14-5-6z"/>
-                <path fill="#a77bf3" d="M25 2 19 17 23 30 32 46l9-15-5-14-5-6z"/>
-                <path fill="#8350e2" d="m25 2-6 15 4 13-15-2 2-14z"/>
-                <path fill="#48218d" d="m8 28 15 2 9 16-15-1z"/>
-                <path fill="#c4a4ff" d="m25 2 6 9-8 19-4-13z"/>
-              </svg>
+              <img src="assets/skills/bash.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Bash</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/linux.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Linux</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/ghidra.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Ghidra</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/git.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Git</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/github.svg" alt="" width="48" height="48" loading="lazy">
+              <span>GitHub</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/figma.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Figma</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/photoshop.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Adobe Photoshop</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/blender.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Blender</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/lua.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Lua</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/roblox-studio.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Roblox Studio</span>
+            </li>
+            <li class="skill-logo">
+              <img src="assets/skills/obsidian.svg" alt="" width="48" height="48" loading="lazy">
               <span>Obsidian</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/jira.svg" alt="" width="48" height="48" loading="lazy"><span>Jira</span>
+            <li class="skill-logo">
+              <img src="assets/skills/jira.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Jira</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/openproject.svg" alt="" width="48" height="48" loading="lazy"><span>OpenProject</span>
+            <li class="skill-logo">
+              <img src="assets/skills/openproject.svg" alt="" width="48" height="48" loading="lazy">
+              <span>OpenProject</span>
             </li>
-            <li class="skill-logo"><img src="assets/skills/trello.svg" alt="" width="48" height="48" loading="lazy"><span>Trello</span>
+            <li class="skill-logo">
+              <img src="assets/skills/trello.svg" alt="" width="48" height="48" loading="lazy">
+              <span>Trello</span>
             </li>
           </ul>
           <div class="skills-extra">
@@ -234,15 +445,18 @@
           </div>
         </div>
       </section>
+
+      <!-- Experience, education, and certificates -->
       <section id="experience" class="section">
         <h2>Experience and education</h2>
         <div class="experience-columns">
           <article class="internship-card">
-            <div class="internship-top"><h3>Web development intern</h3><span class="internship-status">Current</span>
+            <div class="internship-top">
+              <h3>Web development intern</h3>
+              <span class="internship-status">Current</span>
             </div>
             <p class="internship-company">Prominion OÜ</p>
-            <p class="internship-meta"><time datetime="2026-04-27">27 April 2026</time> – present
-            </p>
+            <p class="internship-meta"><time datetime="2026-04-27">27 April 2026</time> – present</p>
             <ul>
               <li>I built and configured a WordPress website from scratch.</li>
               <li>I customized the website’s features and design, editing the code where needed.</li>
@@ -255,31 +469,48 @@
             </ul>
           </article>
           <div class="timeline">
-            <article class="timeline-item"><time>2024–2028</time>
+            <article class="timeline-item">
+              <time>2024–2028</time>
               <div>
                 <h3>Software Development · Tartu Vocational College</h3>
-                <p>Vocational secondary education with hands-on web development projects, teamwork, and application development.</p>
+                <p>
+                  Vocational secondary education with hands-on web development projects, teamwork, and
+                  application development.
+                </p>
               </div>
             </article>
-            <article class="timeline-item"><time>2025</time>
+            <article class="timeline-item">
+              <time>2025</time>
               <div>
                 <h3>International project in Lithuania</h3>
-                <p>In a two-week Scrum project, we built a multi-page website, tracked tasks in Jira, and held daily stand-ups in English.</p>
+                <p>
+                  In a two-week Scrum project, we built a multi-page website, tracked tasks in Jira, and held
+                  daily stand-ups in English.
+                </p>
               </div>
             </article>
-            <article class="timeline-item"><time>2025</time>
+            <article class="timeline-item">
+              <time>2025</time>
               <div>
                 <h3>Online test and exam platform</h3>
-                <p>My project partner and I used Agile practices and built authentication, role-based access, a multilingual interface, and AI-powered question generation from PDFs.</p>
+                <p>
+                  My project partner and I used Agile practices and built authentication, role-based access, a
+                  multilingual interface, and AI-powered question generation from PDFs.
+                </p>
               </div>
             </article>
-            <article class="timeline-item"><time>2024–2026</time>
+            <article class="timeline-item">
+              <time>2024–2026</time>
               <div>
                 <h3>Cybersecurity studies and competitions</h3>
-                <p>Independent study and participation in Estonian and international CTF competitions, covering web security, reverse engineering, and exploit writing in Python.</p>
+                <p>
+                  Independent study and participation in Estonian and international CTF competitions, covering
+                  web security, reverse engineering, and exploit writing in Python.
+                </p>
               </div>
             </article>
-            <article class="timeline-item"><time>2015–2024</time>
+            <article class="timeline-item">
+              <time>2015–2024</time>
               <div>
                 <h3>Basic education · Saue School</h3>
                 <p>Completed basic education.</p>
@@ -295,37 +526,48 @@
               <time datetime="2025-12">12/2025</time>
             </div>
             <p class="certificate-issuer">TECHIN, Vilnius, Lithuania</p>
-            <p>Practical skills in HTML, CSS and JavaScript, Git and GitHub, Agile and Scrum, JIRA, teamwork, and building websites from visual requirements and technical documentation.</p>
+            <p>
+              Practical skills in HTML, CSS and JavaScript, Git and GitHub, Agile and Scrum, JIRA, teamwork, and
+              building websites from visual requirements and technical documentation.
+            </p>
           </article>
         </section>
       </section>
+
       <footer id="contact" class="contact">
         <div class="footer-bottom">
-          <div class="footer-identity"><span>© <span id="year"></span> Prait Kirilo</span>
+          <div class="footer-identity">
+            <span>© <span id="year"></span> Prait Kirilo</span>
           </div>
-          <div id="contact-details" class="contact-links"><span class="footer-contact-text">+372 5688 7456</span>
+          <div id="contact-details" class="contact-links">
+            <span class="footer-contact-text">+372 5688 7456</span>
             <div class="footer-email-row">
-              <a class="footer-linkedin" href="https://www.linkedin.com/in/prait-kirilo-768bb8351/" target="_blank" rel="noopener noreferrer" aria-label="Prait Kirilo’s LinkedIn profile (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg></a>
+              <a
+                class="footer-linkedin"
+                href="https://www.linkedin.com/in/prait-kirilo-768bb8351/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Prait Kirilo’s LinkedIn profile (opens in a new tab)"
+                title="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor">
+                  <path
+                    d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68
+                       1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71
+                       1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3
+                       10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79
+                       2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58
+                       4.51v5.26Z"
+                  />
+                </svg>
+              </a>
               <span class="footer-contact-text">prait.kirilo@gmail.com</span>
             </div>
           </div>
         </div>
       </footer>
     </main>
-    <script src="main.js?v=58" defer></script>
+
+    <script src="main.js?v=59" defer></script>
   </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
