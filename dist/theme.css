@@ -131,6 +131,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   color: var(--green);
 }
 
+.site-intro-active .market-background svg {
+  display: none;
+}
+
 .hero-candle-series {
   stroke: currentColor;
   opacity: .21;
