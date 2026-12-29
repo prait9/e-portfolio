@@ -845,15 +845,9 @@ header nav {
   margin: 0 0 clamp(20px, 4vw, 40px);
 }
 
-.contact-page-layout,
 .free-time-layout {
   display: grid;
   gap: clamp(16px, 3vw, 32px);
-}
-
-.contact-page-layout {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: start;
 }
 
 .secondary-card {
@@ -869,86 +863,148 @@ header nav {
   font: 600 22px Manrope, sans-serif;
 }
 
-.secondary-card > p:not(.form-privacy) {
+.secondary-card > p {
   max-width: 55ch;
   margin: 10px 0 0;
   color: var(--muted);
   line-height: 1.7;
 }
 
+/* Contact page: one panel at its natural height. */
+.contact-page {
+  padding-bottom: 0;
+}
 
-#contact-form {
+.contact-panel {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: clamp(16px, 2.4vw, 28px);
 }
 
-#contact-form label {
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 8px;
-}
-
-#contact-form input:not([type="hidden"]),#contact-form textarea {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 12px 14px;
-  font: 14px 'DM Sans',sans-serif;
-}
-
-#contact-form textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
-#contact-form input::placeholder,#contact-form textarea::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-
-#contact-form input:focus-visible,#contact-form textarea:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
-.form-privacy {
-  font-size: 12px;
+.contact-intro p {
+  max-width: 55ch;
+  margin: 10px 0 0;
+  /* Plain --muted drops below AA contrast over the panel's green glow. */
+  color: color-mix(in srgb, var(--ink) 40%, var(--muted));
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.7;
-  color: var(--muted);
-  margin: 5px 0;
-}
-
-.form-submit {
-  border: 0;
-  justify-content: center;
-  cursor: pointer;
-  font-weight: 600;
-  margin-top: 5px;
 }
 
 .contact-methods {
   display: grid;
-  gap: 16px;
+  gap: clamp(10px, 1.7vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.contact-methods a {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
+.contact-methods li {
+  display: grid;
+}
+
+.contact-method {
+  display: grid;
+  grid-template: "icon label arrow" "icon value value" / auto minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 12px;
+  min-height: 4.5rem;
+  padding: clamp(12px, 2.2vw, 20px);
+  transition: transform .2s, border-color .2s;
+}
+
+.contact-method svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-icon {
+  grid-area: icon;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--green) 24%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--green) 10%, var(--surface));
+  color: var(--green);
+}
+
+.contact-arrow {
+  grid-area: arrow;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform .2s, color .2s;
+}
+
+.contact-method span {
+  grid-area: label;
+  color: var(--muted);
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.contact-method b {
+  grid-area: value;
+  font: 600 clamp(.9375rem, 4.7vw, 1.125rem)/1.4 Manrope, sans-serif;
   overflow-wrap: anywhere;
 }
 
-.contact-methods a span {
-  color: var(--muted);
+@media (hover: hover) {
+  .contact-method:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+  }
+
+  .contact-method:hover .contact-arrow {
+    color: var(--green);
+    transform: translate(2px, -2px);
+  }
 }
 
-.contact-methods a:hover {
-  color: var(--green);
+@media (min-width: 1024px) {
+  .contact-methods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact-method {
+    grid-template: "icon arrow" 1fr "label label" "value value" / minmax(0, 1fr) auto;
+    min-height: clamp(10.5rem, 18.5svh, 12.5rem);
+    padding: clamp(16px, 1.8vw, 26px);
+  }
+
+  .contact-icon {
+    align-self: start;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+  }
+
+  .contact-arrow {
+    width: 22px;
+    height: 22px;
+  }
+
+  .contact-method b {
+    font-size: clamp(1rem, 1.6vw, 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-method,
+  .contact-arrow {
+    transition: none;
+  }
+
+  .contact-method:hover,
+  .contact-method:hover .contact-arrow {
+    transform: none;
+  }
 }
 
 @media(max-width:1050px) and (min-width:801px) {
@@ -969,10 +1025,6 @@ header nav {
 @media(max-width:800px) {
   .header-tools {
     gap: 8px;
-  }
-
-  .contact-page-layout {
-    grid-template-columns: 1fr;
   }
 
 }

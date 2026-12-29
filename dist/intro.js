@@ -3,10 +3,14 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!intro || reducedMotion.matches || window.location.hash) return;
 
+  const root = document.documentElement;
   const canvas = intro.querySelector('canvas');
   const skip = intro.querySelector('button');
   const context = canvas.getContext('2d');
-  if (!context) return;
+  // Holds the finished chart so the split only has to move two images.
+  const still = document.createElement('canvas');
+  const stillContext = still.getContext('2d');
+  if (!context || !stillContext) return;
 
   try {
     const visitKey = 'portfolio-intro-seen';
@@ -16,15 +20,18 @@
     // Section links still bypass the intro when browser storage is unavailable.
   }
 
-  const climbEnd = 2480;
-  const dropStart = 2540;
-  const dropEnd = dropStart + 50;
-  const bodyDropStart = dropStart + 14;
-  const wickDropEnd = dropEnd - 8;
-  const cutStart = dropEnd - 14;
-  const cutEnd = cutStart + 70;
-  const splitStart = dropEnd + 60;
-  const duration = splitStart + 1280;
+  // Timeline: the rally, a short hang at the top, the drop, then the chart splits open.
+  const climbEnd = 1400;
+  const dropStart = climbEnd + 40;
+  const dropEnd = dropStart + 230;
+  const splitStart = dropEnd;
+  const splitEnd = splitStart + 600;
+  // A few clear frames at the end, so no sliver of the chart lingers while the page takes over.
+  const duration = splitEnd + 40;
+  // The drop candle keeps falling and has left the screen this long after the split starts.
+  const dropExit = 300;
+  // The most one frame may move the clock on. After a stall the motion carries on instead of jumping ahead.
+  const longestStep = 50;
   const green = '#27bf9d';
   const red = '#f24e62';
   const priceBase = 184;
@@ -36,17 +43,28 @@
     8, 12, 11, 19, 23, 18, 20, 27, 36, 34, 30, 44, 51, 47, 48, 41,
     45, 54, 66, 62, 64, 60, 58, 68, 79, 74, 75, 85, 82, 78, 88, 98,
   ];
+  // Area under the price path up to each whole candle, for the camera's moving average.
+  const priceArea = [0];
+  prices.forEach((close, index) => {
+    priceArea.push(priceArea[index] + ((prices[index - 1] ?? 4) + close) / 2);
+  });
   const concealed = [...document.querySelectorAll('.site-header, main')]
     .filter((element) => !element.inert);
   let width;
   let height;
   let spacing;
+  let bodyWidth;
   let midline;
   let priceScale;
+  let dropFloor;
   let backdrop;
   let dropColor;
   let frame;
   let deadline;
+  let lastFrame;
+  let clock = 0;
+  let stale = true;
+  let opening = false;
   let finished = false;
 
   function progress(elapsed, start, end) {
@@ -63,8 +81,12 @@
     context.setTransform(density, 0, 0, density, 0, 0);
 
     spacing = Math.max(14, Math.min(width / 22, height * 0.075, 67));
+    bodyWidth = spacing * 0.73;
     midline = width / 2;
     priceScale = height * 0.0125;
+    // Low enough that the drop candle's glow is off screen too.
+    dropFloor = height * 1.25;
+    stale = true;
 
     backdrop = context.createRadialGradient(midline, height * 0.43, 0,
       midline, height * 0.43, Math.hypot(width, height) * 0.59);
@@ -78,7 +100,7 @@
     dropColor.addColorStop(1, '#c91e44');
   }
 
-  function drawCandle(x, open, close, high, low, bodyWidth, color) {
+  function drawCandle(x, open, close, high, low, color) {
     context.fillStyle = color;
     const wickWidth = Math.max(1, bodyWidth * 0.08);
     context.fillRect(x - wickWidth / 2, high, wickWidth, low - high);
@@ -93,12 +115,31 @@
     return open + (close - open) * (cursor - index);
   }
 
+  function priceAreaAt(cursor) {
+    const index = Math.floor(cursor);
+    const part = cursor - index;
+    const open = prices[index - 1] ?? 4;
+    const close = prices[index] ?? open;
+    return priceArea[index] + open * part + (close - open) * part ** 2 / 2;
+  }
+
+  // Speed ramps up, cruises, then ramps down, so the rally never starts or stops dead.
+  function climbAt(elapsed) {
+    const time = Math.max(0, Math.min(1, elapsed / climbEnd));
+    const rampUp = 0.1;
+    const rampDown = 0.3;
+    const cruise = 1 / (1 - (rampUp + rampDown) / 2);
+    if (time < rampUp) return cruise * time ** 2 / (2 * rampUp);
+    if (time > 1 - rampDown) return 1 - cruise * (1 - time) ** 2 / (2 * rampDown);
+    return cruise * (time - rampUp / 2);
+  }
+
   function cameraAt(elapsed) {
-    // Sample the earlier camera path even on the first frame.
-    const climb = Math.min(1, elapsed / climbEnd);
+    const climb = climbAt(elapsed);
     const cursor = openingCursor + (prices.length - openingCursor) * climb;
     const followX = midline + width * 0.09 * (1 - climb);
-    const followPrice = priceAt(cursor - 2) * 0.6 + priceAt(cursor - 5) * 0.4;
+    // Following an average of the last few candles lets the camera glide past each one.
+    const followPrice = (priceAreaAt(cursor - 1.5) - priceAreaAt(cursor - 5.5)) / 4;
     return {
       cursor,
       x: followX - cursor * spacing,
@@ -117,7 +158,8 @@
     context.lineWidth = 1;
     context.beginPath();
     const gridSize = spacing * 4;
-    for (let x = cameraX % gridSize; x < axisX; x += gridSize) {
+    // Offset by two candles so no grid line runs through the drop candle like a wick.
+    for (let x = (cameraX + spacing * 2) % gridSize; x < axisX; x += gridSize) {
       if (x < 0) continue;
       context.moveTo(x, 0);
       context.lineTo(x, height);
@@ -158,7 +200,7 @@
     context.fillText((priceBase + price * priceStep).toFixed(2), axisX + 7, y);
   }
 
-  function drawCandles({ cursor, x: cameraX, y: cameraY }, bodyWidth, opacity) {
+  function drawCandles({ cursor, x: cameraX, y: cameraY }, opacity) {
     const firstVisible = Math.max(0, Math.floor(-cameraX / spacing) - 1);
     const lastVisible = Math.min(prices.length - 1, Math.floor(cursor));
     const priceY = (price) => cameraY - price * priceScale;
@@ -175,18 +217,34 @@
       const low = Math.min(open, close) - (0.6 + (index * 3 + 5) % 11 * 0.38) * build;
       activeColor = close >= open ? green : red;
       context.globalAlpha = opacity * Math.min(1, build * 5);
-      drawCandle(x, priceY(open), priceY(close), priceY(high), priceY(low),
-        bodyWidth, activeColor);
+      drawCandle(x, priceY(open), priceY(close), priceY(high), priceY(low), activeColor);
     }
     context.globalAlpha = 1;
     return activeColor;
   }
 
-  function dropClose(open, elapsed) {
-    return open + (height * 1.17 - open) * progress(elapsed, bodyDropStart, dropEnd) ** 1.75;
+  // The grid and the rally candles, without the drop candle.
+  function drawMarket(elapsed) {
+    const fall = progress(elapsed, dropStart, dropEnd);
+    const camera = cameraAt(elapsed);
+    const priceY = (price) => camera.y - price * priceScale;
+    const yToPrice = (y) => (camera.y - y) / priceScale;
+    const axisX = drawGrid(camera.x, priceY, yToPrice);
+
+    if (elapsed < climbEnd) {
+      drawCandles(cameraAt(elapsed - 18), 0.08);
+      drawCandles(cameraAt(elapsed - 12), 0.13);
+      drawCandles(cameraAt(elapsed - 6), 0.18);
+    }
+    const activeColor = drawCandles(camera, 1 - fall * 0.4);
+    return { fall, axisX, priceY, yToPrice, activeColor, price: priceAt(camera.cursor) };
   }
 
-  function drawDropBlur(open, close, bodyWidth, elapsed) {
+  function dropClose(open, elapsed) {
+    return open + (dropFloor - open) * progress(elapsed, dropStart, dropEnd) ** 2;
+  }
+
+  function drawDropBlur(open, close, elapsed) {
     const travel = close - dropClose(open, elapsed - 36);
     if (travel < 1) return;
 
@@ -213,89 +271,114 @@
     context.fill();
   }
 
+  // The drop candle only ever moves down: it opens at its high and has no wicks.
+  function drawDropCandle(top, bottom) {
+    context.save();
+    context.shadowColor = '#e4264a';
+    context.shadowBlur = Math.min(28, bodyWidth * 0.7);
+    context.fillStyle = dropColor;
+    context.fillRect(midline - bodyWidth / 2, top, bodyWidth, Math.max(2, bottom - top));
+    context.restore();
+  }
+
   function drawChart(elapsed) {
-    const plunge = progress(elapsed, dropStart, dropEnd);
-    const camera = cameraAt(elapsed);
-    const priceY = (price) => camera.y - price * priceScale;
-    const yToPrice = (y) => (camera.y - y) / priceScale;
-    const axisX = drawGrid(camera.x, priceY, yToPrice);
-    const bodyWidth = spacing * 0.73;
-
-    if (elapsed < climbEnd) {
-      drawCandles(cameraAt(elapsed - 38), bodyWidth, 0.08);
-      drawCandles(cameraAt(elapsed - 24), bodyWidth, 0.13);
-      drawCandles(cameraAt(elapsed - 12), bodyWidth, 0.18);
-    }
-    const activeColor = drawCandles(camera, bodyWidth, 1 - plunge * 0.4);
-
-    const price = priceAt(camera.cursor);
-    if (plunge === 0) {
+    const { fall, axisX, priceY, yToPrice, activeColor, price } = drawMarket(elapsed);
+    if (fall === 0) {
       drawQuote(axisX, priceY(price), price, activeColor);
       return;
     }
 
     const open = priceY(price);
     const close = dropClose(open, elapsed);
-    const wickProgress = progress(elapsed, dropStart, wickDropEnd);
-    const high = open - 3 * priceScale * Math.min(1, wickProgress * 5);
-    const low = open + (height * 1.23 - open) * wickProgress ** 1.35;
     drawQuote(axisX, close, yToPrice(close), red);
-    if (elapsed < dropEnd) drawDropBlur(open, close, bodyWidth, elapsed);
-    context.save();
-    context.shadowColor = '#e4264a';
-    context.shadowBlur = Math.min(28, bodyWidth * 0.7);
-    drawCandle(midline, open, close, high, low, bodyWidth, dropColor);
-    context.restore();
+    drawDropBlur(open, close, elapsed);
+    drawDropCandle(open, close);
   }
 
-  function drawCutEdge(top, opacity) {
-    context.save();
-    context.globalAlpha = opacity;
-    context.strokeStyle = '#ffa3a9';
-    context.shadowColor = '#ff344d';
-    context.shadowBlur = 12;
-    context.lineWidth = 1.5;
-    context.lineCap = 'round';
-    context.beginPath();
-    context.moveTo(midline, height);
-    context.lineTo(midline, top);
-    context.stroke();
-    context.restore();
+  function captureChart() {
+    drawMarket(dropEnd);
+    still.width = canvas.width;
+    still.height = canvas.height;
+    stillContext.drawImage(canvas, 0, 0);
+    stale = false;
   }
 
-  function drawPanel(side, split) {
-    const swing = Math.sin(split * Math.PI / 2);
-    const fall = split ** 2;
-    const across = width * (0.10 * swing + 0.67 * fall);
-    const down = height * (0.015 * swing + 0.86 * fall);
-    const pivotY = height * 0.90;
-    const angle = side * Math.min(0.31, width / (2 * height)) * swing;
-    context.save();
-    context.translate(midline + side * across, pivotY + down);
-    context.rotate(angle);
-    context.translate(-midline, -pivotY);
-    context.beginPath();
-    context.rect(side === -1 ? 0 : midline, 0, midline, height);
-    context.clip();
-    drawChart(dropEnd);
-    if (split < 0.3) drawCutEdge(0, (1 - split / 0.3) ** 2);
-    context.restore();
+  // The browser can stall the first time it meets a drawing effect. One frame of the drop and one of the
+  // split are drawn before the clock starts, so that work is over when the motion begins. The opening
+  // frame then covers them.
+  function prime() {
+    captureChart();
+    drawChart(dropStart + 150);
+    drawHalves(0.5, height * 0.9);
+    // Copying a pixel out makes the browser carry those draws out even though they are about to be covered.
+    document.createElement('canvas').getContext('2d')?.drawImage(canvas, 0, 0, 1, 1, 0, 0, 1, 1);
+    render(0);
+  }
+
+  // Each half starts from rest, tips outward about the hinge, then falls away faster and faster.
+  function placeHalf(side, split, hinge) {
+    const slide = progress(split, 0.28, 1) ** 2.4;
+    const turn = side * Math.min(0.2, width / (3 * height)) * split ** 1.6;
+    // Far enough that the tilted half and its shadow are off screen when the split ends.
+    const reach = midline + height * 0.02 + 34;
+    context.translate(midline + side * reach * slide, hinge + height * 0.3 * slide);
+    context.rotate(turn);
+    context.translate(-midline, -hinge);
+  }
+
+  function drawHalves(split, hinge) {
+    const shade = Math.max(10, Math.min(30, width * 0.016));
+    // Tipping swings the top and outer edges of each half inward a little; a margin of backdrop keeps them covered.
+    const bleed = height * 0.05;
+    // A narrow crack is dark inside; the shadow lightens as the halves move apart.
+    const depth = 0.85 - 0.55 * progress(split, 0.1, 0.5);
+    // Both shadows go down first so neither half is darkened by the other.
+    for (const side of [-1, 1]) {
+      context.save();
+      placeHalf(side, split, hinge);
+      const shadow = context.createLinearGradient(midline, 0, midline - side * shade, 0);
+      shadow.addColorStop(0, 'rgba(2, 6, 12, ' + depth + ')');
+      shadow.addColorStop(1, 'rgba(2, 6, 12, 0)');
+      context.fillStyle = shadow;
+      context.fillRect(side === -1 ? midline : midline - shade, -bleed, shade, height + bleed);
+      context.restore();
+    }
+    for (const side of [-1, 1]) {
+      context.save();
+      placeHalf(side, split, hinge);
+      context.beginPath();
+      context.rect(side === -1 ? -bleed : midline, -bleed, midline + bleed, height + bleed);
+      context.clip();
+      context.fillStyle = backdrop;
+      context.fillRect(-bleed, -bleed, width + bleed * 2, height + bleed);
+      context.drawImage(still, 0, 0, width, height);
+      context.restore();
+    }
   }
 
   function render(elapsed) {
     if (elapsed < splitStart) {
       drawChart(elapsed);
-      if (elapsed > cutStart) {
-        const remaining = 1 - progress(elapsed, cutStart, cutEnd);
-        drawCutEdge(height * remaining ** 2, 1);
-      }
       return;
     }
 
-    const split = progress(elapsed, splitStart, duration);
+    if (!opening) {
+      opening = true;
+      // Nothing is left to skip once the chart starts to open.
+      intro.classList.add('site-intro-opening');
+    }
+    if (stale) captureChart();
     context.clearRect(0, 0, width, height);
-    drawPanel(-1, split);
-    drawPanel(1, split);
+
+    // The drop candle falls on through the bottom instead of riding on either half.
+    const camera = cameraAt(climbEnd);
+    const open = camera.y - priceAt(camera.cursor) * priceScale;
+    const top = open + (dropFloor - open) * progress(elapsed, splitStart, splitStart + dropExit) ** 2;
+    // The tear follows the candle down: the halves hinge just under its top, easing to rest low on the screen.
+    const pivot = height * 0.9;
+    const above = Math.max(0, pivot - top);
+    drawHalves(progress(elapsed, splitStart, splitEnd), pivot - above ** 2 / (above + height * 0.08));
+    if (top < height + 30) drawDropCandle(top, dropFloor);
   }
 
   function finish() {
@@ -310,10 +393,12 @@
     window.removeEventListener('resize', resize);
     reducedMotion.removeEventListener?.('change', onMotionChange);
     intro.hidden = true;
-    document.documentElement.classList.remove('site-intro-active');
+    root.classList.remove('site-intro-active');
     concealed.forEach((element) => { element.inert = false; });
     canvas.width = 0;
     canvas.height = 0;
+    still.width = 0;
+    still.height = 0;
     focusTarget?.focus({ preventScroll: true });
   }
 
@@ -326,28 +411,28 @@
   }
 
   function animate(now) {
-    const elapsed = now - started;
-    if (elapsed >= duration) {
+    clock += Math.min(now - (lastFrame ?? now), longestStep);
+    lastFrame = now;
+    if (clock >= duration) {
       finish();
       return;
     }
-    render(elapsed);
+    render(clock);
     frame = window.requestAnimationFrame(animate);
   }
 
   window.scrollTo({ top: 0, behavior: 'instant' });
   concealed.forEach((element) => { element.inert = true; });
-  document.documentElement.classList.add('site-intro-active');
+  root.classList.add('site-intro-active');
   intro.hidden = false;
 
   skip.addEventListener('click', finish, { once: true });
   window.addEventListener('keydown', onKeydown);
   window.addEventListener('resize', resize);
   reducedMotion.addEventListener?.('change', onMotionChange);
-  resize();
-  render(0);
-
-  const started = performance.now();
+  // A hidden tab draws no frames, so a timer ends the intro as well. The spare time allows for stalls.
+  deadline = window.setTimeout(finish, duration + 1500);
   frame = window.requestAnimationFrame(animate);
-  deadline = window.setTimeout(finish, duration + 100);
+  resize();
+  prime();
 })();
